@@ -4,7 +4,7 @@ The [paper](../reading/manuscript.pdf) gives the argument. All inputs required f
 
 ## Verifying a copy
 
-The [root inventory](../SHA256SUMS) covers the paper, sources, certificates and guides. The [evidence inventory](SHA256SUMS) covers this directory. The proof driver enforces a complete [proof inventory](proof55/CHECKS.sha256). The [wire development](entry/CHECKS.sha256) does the same. The rectangle test reads the selected proof inventory and checks its three address inputs. The [claim index](evidence.json) maps article labels to source hashes and reproduction commands.
+The [root inventory](../SHA256SUMS) covers the paper, sources, certificates, workflows and guides. The [evidence inventory](SHA256SUMS) covers this directory. The proof driver enforces a complete [proof inventory](proof55/CHECKS.sha256). The [wire development](entry/CHECKS.sha256) does the same. The rectangle test reads the selected proof inventory and checks its three address inputs. The [claim index](evidence.json) maps article labels to source hashes and reproduction commands.
 
 The primary enumeration starts from the table in the imported Lean development. It derives the 32 short rows. Both matching algorithms recover the compatible triples before any comparison with known answers. The long rows are transcribed from Appendix G and are also checked against the literal Lean input. The final comparisons retain multiplicities and the shared index. The expected output digests are reference values, never input filters for enumeration.
 

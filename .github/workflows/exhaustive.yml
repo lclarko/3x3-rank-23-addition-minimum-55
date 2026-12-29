@@ -1,0 +1,43 @@
+name: Finite enumeration
+
+"on":
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Finite enumeration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    env:
+      PYTHON_JIT: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.15.1"
+      - name: Verify the selected interpreter
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -IS -VV
+          python -B -IS -c 'import sys; assert sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 15, 1) and __debug__'
+          echo "PY=$(command -v python)" >> "$GITHUB_ENV"
+      - name: Single-leg regeneration and independent comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          export CXX="$(command -v c++)"
+          sh evidence/reproduce.sh finite "$RUNNER_TEMP/minimum55-finite"
+          {
+            printf '### Finite enumeration\n\n'
+            printf 'Revision `%s`\n\n' "$GITHUB_SHA"
+            printf '%s\n' 'Regenerated the short rows and checked the primary receipt, alternative domains, grouped solutions, restored bits and 22 unscreened streams. The paper supplies the mathematical reduction to these finite problems. This job does not rebuild the cited proofs or run Lean.'
+          } >> "$GITHUB_STEP_SUMMARY"

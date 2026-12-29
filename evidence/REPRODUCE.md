@@ -15,7 +15,7 @@ export PYTHON_JIT=0
 
 The short run checks the listed file digests, circuits, printed data, numerical reductions, source addresses, 32 short witnesses and all matching placements. A separate trusted copy of the archive digest is needed to authenticate a download. The inventory detects changes relative to the supplied manifest.
 
-The following three commands use the [reproduction script](reproduce.sh). Each starts with the short check. The script requires a new work directory outside the release tree, with an existing writable parent. Keep the completed directory and its logs. The paths below are examples.
+The following three commands use the same [shell script](reproduce.sh) as GitHub Actions. Each starts with the short check. The script requires a new work directory outside the release tree, with an existing writable parent. Keep the completed directory and its logs. The paths below are examples.
 
 | Mode | Additional requirement | Additional checks |
 |---|---|---|
@@ -123,3 +123,7 @@ export RR_ARCHIVE=/absolute/path/to/lb22_zenodo.zip
 ~~~
 
 This compares source excerpts and regenerates the emitter and theorem types. It checks correspondence with the citation. The cited proofs remain external.
+
+## GitHub Actions
+
+[Reader checks](../.github/workflows/verify.yml) run on pull requests, pushes to `main`, version tags and manual dispatch. [Lean](../.github/workflows/lean.yml) and [finite enumeration](../.github/workflows/exhaustive.yml) run on manual dispatch or tags matching `v*`. The hosted setup fetches the pinned tools. For an offline run install the tools beforehand. The revision and scope are printed separately for each workflow. Check all three results on the same revision when comparing them.

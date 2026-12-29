@@ -38,7 +38,9 @@ The short check starts with 32 rows. Establishing that **every** short list reac
 
 ## Reproduction and citation
 
-The [reproduction guide](evidence/REPRODUCE.md) gives local commands for the reader checks, Lean kernel replay and finite enumeration. The [claim index](evidence/evidence.json) connects each step to its source files and checks.
+[Reader checks](https://github.com/lclarko/3x3-rank-23-addition-minimum-55/actions/workflows/verify.yml) · [Lean kernel replay](https://github.com/lclarko/3x3-rank-23-addition-minimum-55/actions/workflows/lean.yml) · [Finite enumeration](https://github.com/lclarko/3x3-rank-23-addition-minimum-55/actions/workflows/exhaustive.yml)
+
+These workflows have separate scopes. Open a run to see its revision, logs and result. The [same commands](evidence/REPRODUCE.md) work locally without GitHub. The [claim index](evidence/evidence.json) connects each step to its source files and checks.
 
 The paper and companion share [one citation](CITATION.cff). The paper discusses [Shetty’s preprint on the same minimum](https://doi.org/10.5281/zenodo.25702057) and the known upper programs by [Karunaratne and Idamekorala](https://arxiv.org/abs/2607.28676v1) and [Sidebottom](https://arxiv.org/abs/2610.27451v1). The author’s [earlier lower bound](https://doi.org/10.5281/zenodo.25701317) is a separate work.
 

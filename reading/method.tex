@@ -1,0 +1,599 @@
+\section{Enumerating one leg with both partners free}\label{questions}
+
+The preceding lemma suggests removing the six slots in \(H\). This
+leaves seventeen positions, but it also erases three bits from
+\emph{every} remaining label. There is a benefit to losing that
+information. The resulting product equation places severe restrictions
+on the seventeen residues. We can solve that equation first and
+recover just the bits needed to ask the next question.
+
+\step{An example of information loss.}
+Consider the triples printed in \sect{match-example}. Rotation
+followed by reflection in \eqref{eq:actions} sends
+\((U,V,W)\) to \((W,V^\top,U)\). The marked output is now
+short row 0 of \sect{shorttable}. Its four doubled words are
+\(1,2,4,8\).
+Take \(H=\langle1,2,8\rangle\), of type 411. Clear the three indicated
+bits in each word. Dropping the six zeros leaves
+\[
+  4,\ 4,\ 16,\ 36,\ 48,\ 52,\ 64,\ 128,\ 256,\ 292,\ 292,\
+                     308,\ 356,\ 436,\ 448,\ 500,\ 500 .
+\]
+The two 4's were already equal. In contrast, the two 292's came
+from 292 and 300. The two 500's came from 502 and 503. A calculation
+in the quotient cannot tell these situations apart. Retaining
+multiplicities lets us recover every possibility later.
+
+A \emph{question} consists of a specified subspace \(J\) and the
+multiset of exterior labels in \(\M/J\). It specifies neither input
+factor. There are two sizes. At \(J=H\) we have seventeen labels
+in dimension six. At \(J=K\) we have nineteen in dimension seven.
+Use all subspaces above \(J\). For \(\pi:\M\to\M/J\) and \(S\le\M/J\),
+the number of listed occurrences in \(S\) is at most
+\begin{equation}\label{eq:cap}
+                 \bd(\pi^{-1}S)-m(J).
+\end{equation}
+This is a test on the original active identity. It includes every
+multiplicity. There are 2,825 such spaces for each \(H\) and 29,212
+for each \(K\), including zero and the whole quotient.
+
+\subsection{A scalar test that follows a partial assignment}\label{rank}
+
+For \(Y\in\M\) let \(S_Y\) be the \(9\times9\) matrix of
+\((A,B)\mapsto\ip{Y}{AB}\). Its entry at \(3i+k,3l+j\) is
+\([k=l]Y_{ij}\). Thus \(\rank S_Y=3\rank Y\). Write \(u_i,v_i\)
+for the two flattened input forms, and \(D_i=u_i v_i^\top\) for
+their outer product, or dyad. The question with labels \(w_i\) asks
+for nonzero \(u_i,v_i\) satisfying
+\begin{equation}\label{eq:slices}
+  \sum_{i:\ip{Y}{w_i}=1}D_i=S_Y
+             \qquad (0\ne Y\in J^\perp).
+\end{equation}
+Representatives for \(w_i\) can be chosen arbitrarily here. There
+are 63 or 127 equations, equivalent to the vector-valued identity
+in the quotient.
+
+\begin{lemma}[One more dyad]\label{lem:rank}
+Let \(M\) be a residual matrix with \(s\ge1\) hits left, including
+the proposed \(uv^\top\). Reject \(\rank M>s\). Otherwise the
+condition \(\rank(M+uv^\top)\le s-1\) is given by the following rules.
+\begin{itemize}
+\item At rank \(s\), require \(u\in\im M,\ v\in\im M^\top\) and
+\(a^\top u=1\) for a solution of \(M^\top a=v\).
+\item At rank \(s-1\), require at least one of the two memberships.
+\item At lower rank every dyad passes.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Choose bases putting \(M\) in the form of an identity block bordered
+by zeros. If both vectors have components outside the block, pivoting
+on an exterior entry increases rank by one. Either membership prevents
+an increase. A decrease requires both, and then the determinant in
+the block is \(1+a^\top u\). The pairing is independent of the
+preimage because \(u\) lies in \(\im M\). Rank changes by at most one.
+\end{proof}
+
+For example, with \(M=\operatorname{diag}(1,1,0)\) and two slots
+left, \(u=e_0,v=e_1\) pass both image tests but leave rank two.
+Changing \(v\) to \(e_0\) leaves rank one. The pairing test will
+reappear when we match two legs.
+
+Before solving, apply Lemma~\ref{lem:rank} to every slot at the
+original residuals. A \emph{single} dyad must pass every test
+that hits that slot. Different slots need not yet agree. Nonzero
+input pairs can be tried literally or up to the common inner action
+in \eqref{eq:gl}, which preserves every probe. There are 2,079 orbits
+among \(511^2\) pairs. The full solution step recomputes domains after
+each assignment.
+
+The distinction between these tests is important. A slot occurs in
+many equations, but contributes the same \(u_iv_i^\top\) in every
+one that it hits. Intersecting the allowed sets for that slot tests
+this requirement without choosing any of its neighbours. As soon
+as we fix its dyad the residuals change. Two choices, each admissible
+on its own, can then exclude one another. This is why we return to
+the equations after generating the lists.
+
+\clearpage
+\subsection{How a short leg reaches the table}\label{guide}
+Fix an arbitrary active 23-term identity and mark a leg covered by
+a tape of at most thirteen gates. Put it at \(W\) by
+\eqref{eq:actions}. Throughout the argument we have to retain at least
+one way to recover \emph{this multiset with its original free units}.
+We need not recover the original tape. Neither partner has a price
+limit. Here is the whole passage from Lemma~\ref{lem:entry} to
+\app{shorttable}.
+
+\step{1. Choose the space on the original tape.}
+For one double, a triple or two doubles keep \(K\subset H\) at four
+and six slots, with all repeats in \(K\). Otherwise take three doubled
+values spanning \(H\), choosing a nonpure \(H\) if a fourth double
+occurs. In either case retain an exterior collision, possibly of equal
+values. Only now change coordinates by \eqref{eq:gl} and reflection.
+The original units travel with the marked leg.
+
+\step{2. Generate questions.}
+The table gives the routes. Here 17 and 19 count exterior occurrences modulo \(H\) and \(K\),
+respectively. A join restores three bits together. An arrow requires
+the lift in step 3.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Type of \(H\)&Plane at four&Three spanning doubles\\
+\midrule
+414, 416, 427, 428, 432&Direct \(17\to19\)&Direct 17, then join\\
+411, 413&Nonpure \(K\), graph \(17\to19\)&Graph 17, then join\\
+&Pure \(K\), graph straight to 19&\\
+410&One deletion to 19&One deletion, then join\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the five direct types choose a non-249 mark, allowing other
+249 collisions, and split every pair total (\sect{mark}, \sect{families}).
+For the graph use every elementary basis, retaining ties and zero
+projections (\app{charts}, \sect{graph}, \sect{broad}).
+At 411 either pure plane can be put in position by \sect{orient}.
+Only the pure-plane route from 411 or 413 and the axis route use
+the full missing-cell rank test (\sect{seed}). Keep all 87,222
+seeds, including the fifteen of rank one. Rank can grow on restoration
+(\sect{pure}, \app{axis}). The axis uses one deletion in place of three.
+
+\step{3. Solve, then lift if needed.}
+In a fixed quotient identify sorted lists under the stabilizer of
+the removed space (\sect{canonical}). Forget provisional inputs.
+The 36,908 direct and 7,532 graph questions give 44,440 at 17.
+Solve each question, including those with no answer, by
+\sect{solve} and \sect{recursion}. Keep each residue's dyad sum and every passing \emph{selector}
+in one inner frame. A selector reads one bit of the removed space.
+A plane lift needs one such bit. A spanning join needs three
+independent bits. During recursion a
+frozen slot is never mixed with the others. For a plane lift try
+each eligible kernel and all \(s+1\) splits of a group of size \(s\).
+Unite the four sources by the entire normalized question and solve
+all 236,112 questions afresh at 19 (\sect{lift19}, \sect{splits}).
+
+\step{4. Recover the words.}
+Before combining bits, restore every relevant basis of each equal
+group. Solve the full affine systems and join masks only on the same
+ordered dyads. At 19 treat a triple, one double and two doubles
+separately. At 17 the groups reaching the spanning join have size at most two
+by the check in \sect{restore}. Use independent selectors and allow
+further doubles.
+At the axis keep the same deleted-column data in all three tests
+(\sect{restore}, \sect{axisselect}, \sect{first}, \sect{example413}).
+
+\step{5. Recover the price.}
+The transported units occur among the 784 grids. Try every grid
+and allow helpers. Only ordinary permutations and transposition
+identify the resulting short multisets (\sect{price}, \sect{cross}).
+This last step returns to the coordinates of \eqref{eq:S}.
+
+\newpage
+\step{Five direct types.}
+Choose a repeated nonzero direction \(x\) in the quotient by \(H\).
+The four-space above it contains at least eight slots. There is a
+minor qualification. If that space consists of a pure axis and a
+rank-two direction modulo it (type 249), \app{geom} shows that it
+lies in a particular five-space at eleven. Another direction must then
+repeat, and one can choose a collision of type other than 249.
+This is a choice of mark. We still allow other collisions of type 249.
+
+Up to the stabilizer of \(H\), try every eligible mark and its full
+multiplicity \(d\ge2\). The other 62 nonzero directions come in 31 pairs
+\(\{y,y+x\}\). Assign totals summing to \(17-d\). A space containing
+\(x\) sees both members of every pair it meets, so all its bounds can
+be applied before splitting the totals. Try every split, check the
+remaining spaces and apply the individual dyad test. Sort each list
+and keep the least image under the stabilizer. Appendix~\ref{alg}
+gives the separate passes, including \(d=3\) where permitted.
+The 36,908 questions include collisions of distinct words and
+literal repetitions alike.
+
+\step{An axis and two extensions of a pure plane.}
+Take the bottom row as the axis and let \(P\) be the top right output
+unit. Besides the axis itself, the remaining types have the shape
+\begin{equation}\label{eq:H}
+ H=\langle P\rangle+\{\,\text{bottom row }w:wc=0\,\}
+                     \qquad (0\ne c\in\F^3).
+\end{equation}
+The bottom plane either contains the bottom right corner (411) or
+does not (413). In these two cases project away the entire bottom
+row and \(P\), retaining five cells. Write \(R_i\) for the five
+retained bits of an exterior label. There are two different pairings
+of factors in the following argument.
+
+First take the seventeen columns \(C_i=R_i\otimes V_i\). Their
+span has dimension at least fourteen. Otherwise expansion in a
+basis of actual columns would give the five outputs in fewer than
+fourteen products, contrary to the bound at 248. Varying only the
+bottom row \(r^\top\) of \(A\) gives three relations between the
+columns, since those five outputs vanish. The relations are
+independent. A nonzero \(r\) giving the zero relation would kill all
+seventeen first forms, yet these slots must still give the bottom
+component \(r^\top Bc\) modulo \(H\). Thus the rank is fourteen.
+
+Choose fourteen actual columns forming a basis. A relation vanishing
+in the three omitted positions vanishes everywhere. Restriction to
+those positions is therefore injective and, in dimension three,
+bijective. The three omitted first forms \(\sigma_j\) have invertible
+coefficient matrix on \(r\). Setting them to zero determines
+\(r=\theta(T)\) for \emph{every} choice of the two upper rows \(T\).
+The five outputs depend only on \(T,B\), so on this graph the
+fourteen basis positions give a minimum formula for all five.
+
+Now pair each retained output with its \emph{first} form \(u_i\)
+on the six entries of \(T\). Minimality makes these pairs independent. A chart records their fourteen-dimensional span in
+\(\F^5\otimes\F^6\), together with \emph{all} its nonzero
+elementary points. For any elementary basis of that span, expansion
+of the nine target slices gives the second forms uniquely.
+Appendix~\ref{charts} derives a cover of these spaces from the
+minimum eleven-term squares. Its 58 charts give 1,865,292 bases.
+Taking every basis lets us return to the one chosen from the
+actual columns. Appendix~\ref{arms} restores the omitted terms by
+comparing the coefficients of \(T,\sigma_1,\sigma_2,\sigma_3\).
+The \(\sigma_j\) are temporary input coordinates. We use them to
+recover output questions and never price an input tape in them.
+
+\phantomsection\step{The graph for row 0.}\label{graph-example}
+Number the triples in \sect{match-example} from zero down each
+group, then from left to right. Slots \(0,1,2,3,6,7\) lie inside.
+After putting \(U\) at the output as above, send the output rows
+\(0,1,2\) to \(2,0,1\) and the columns to \(2,1,0\), changing the
+inputs by \eqref{eq:gl} with \(J=I\). Now \(c=(1,0,0)^\top\)
+in \eqref{eq:H}. The fourteen columns left by omitting slots
+\(4,5,10\) are independent. In that order the omitted first forms
+have masks \(65,260,130\). They equate the bottom row to the first
+row when set to zero. Slots 4 and 5 both project to zero on the five
+cells, yet both have retained bottom bit one. Column 10 is the sum
+of columns \(11,20,21,22\). Thus even this small example needs
+both the empty and the nonempty subsets of \sect{graph}.
+
+\step{The routes out of a chart.}
+For a nonpure marked plane, or three spanning doubles, restoring the
+three omitted positions as in \app{arms} gives another 7,532 questions.
+This branch does not require a rank-two correction at \(P\).
+At 411 there is a weaker test in the one case in which a selector
+misses the corner (\sect{broad}).
+
+If the marked plane is pure in \eqref{eq:H}, its two companions in
+\(H\) must supply a rank-two correction at \(P\). Restricting to
+the graph can lower the rank. Keeping all 87,222 choices of a basis
+and a bit mask with rank at most two, including fifteen of rank one,
+leads \emph{directly} to nineteen-position questions. At the pure axis
+a collision yields a related graph obtained by deleting one position.
+Appendix~\ref{axis} uses the same basis and mask data to give
+nineteen-position questions or complete lists with three doubles.
+
+The same seventeen-position question can serve both a lift and
+a join. Once we have the residues, neither the marked collision
+nor a preferred chart basis constrains the solution of
+\eqref{eq:slices}.
+
+\subsection{Solving without choosing an input circuit}\label{solve}
+At each nonterminal node of the recursion for \eqref{eq:slices}, test
+the rank of every residual against its remaining hits. At a selected
+open slot try every pair of nonzero forms passing Lemma~\ref{lem:rank}
+simultaneously. Add its dyad to each residual it hits and recur
+with that slot closed. An equation with no remaining hits must be
+zero. Count each completed assignment as a leaf. Check independence
+in each equal-residue group, rejecting dependence at the pure plane.
+For each remaining leaf recheck the quotient on all 81 unit pairs
+before testing selectors (\app{alg}).
+
+\step{What is fixed when labels coincide?}
+For a group with the same residue the quotient uses only
+\(\sum_i u_i v_i^\top\). Both families in the group are independent.
+For the seventeen-position questions this follows from the lower
+bound seventeen on the seven nonpure quotients used. Dependence on
+either side permits a shorter factorization. Likewise for nineteen
+positions at a nonpure plane the lower bound is nineteen. At a pure
+plane it is only eighteen. Here each exterior residue occurs at most
+twice, since its preimage together with the plane can hold only six.
+For an extension to an active identity, independence follows instead
+from \eqref{eq:replace}.
+
+We may therefore change the basis of the \(v_i\) in a group, applying
+the inverse dual change to the \(u_i\). This leaves its sum fixed.
+We do so only for the projected equation. Frozen dyads are left fixed during this
+change (\sect{recursion}). A pair of equal residues can later receive \emph{different} bits. Replacing the group by just
+one of its bases permanently would risk losing the true lift.
+
+\step{What must survive before a lift?}
+Call a nonzero linear functional \(f\) on \(J\) a \emph{selector}.
+Choose an extension \(Y\) to \(\M\). If \(f\) sees at most two inside
+slots, the actual bits \(m_i=\ip{Y}{W_i}\) on the exterior satisfy
+\begin{equation}\label{eq:mask}
+       R(Y,m)=S_Y+\sum_i m_iD_i,\qquad \rank R(Y,m)\le2 .
+\end{equation}
+At a plane with four slots some selector has this property, since
+each nonzero point is missed by one of the three selectors and at
+least one point repeats. At \(H\) use the selector killing \(K\),
+or any of the three dual to the spanning doubles.
+
+For each \(a\ne0\) in \(\F^3\), restrict \(A\) to \(az^\top\).
+Some nonzero \(z\) kills the residual, by its rank. Consequently
+the form \(B\mapsto z^\top B Y^\top a\) must be in the span of
+the \(V_i\) where the first form detects \(az^\top\).
+Before restoring bases, allow the \emph{entire} second-factor span of
+a group whenever any first form in it detects this input. Indeed if \(U,V\) have the group vectors as columns, then
+\(\im(UV^\top)=\im U\) and \(\im(VU^\top)=\im V\) by independence.
+Thus both detection and the enlarged span depend only on the group
+sum. Repeat on the opposite
+side with \(B=za^\top\). For each side and each \(a\) try all seven
+\(z\)'s. Intersect the surviving selector sets, allowing different
+\(z\)'s at different tests. Changing the extension adds a quotient
+slice already supplied by the detected groups. Thus no actual
+selector is lost. Retain a grouped solution with even one passing
+selector. Only the route to three doubles needs a spanning set.
+A selector here passes a necessary test. It need not yet admit any
+mask in \eqref{eq:mask}.
+
+\subsection{Passing from seventeen to nineteen}\label{lift19}
+
+For every surviving selector at \(H\), take \(K=\ker f\) when its
+type allows four slots and it belongs to the relevant plane branch.
+The two positions in \(H\setminus K\) have the same nonzero image
+\(x\) in \(H/K\). Each of the other seventeen labels has two lifts
+modulo \(K\), differing by \(x\). A group of size \(s\) has \(s+1\)
+possible multiplicity splits. We can forget all order within the
+group because we discard its input factors and solve again from the
+beginning. Test \eqref{eq:cap} in the new quotient and the scalar
+condition for each slot. Normalize under the stabilizer of \(K\).
+
+\begin{claim}\label{calc:domains}
+The direct and graph constructions yield 44,440 questions at
+seventeen. At nineteen the four sources below have a union of
+236,112 questions.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Source of the plane question & Distinct within source\\
+\midrule
+Lift from the five direct types & 55,003\\
+Lift from 411 or 413, nonpure plane & 146,792\\
+Pure plane in 411 or 413 & 38,483\\
+Pure axis & 409\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{claim}
+
+The key of the union is the plane type and the full sorted list of
+nineteen residues in its normalized coordinates. Keep a list if
+\emph{any} route gives it, including all ties. A different repeated
+residue in the same list need not have a construction marked in the
+same way. The counts and empty cases for this calculation and the
+next are given in \app{alg}. Each of the 236,112 lists is solved
+by \eqref{eq:slices}, with no conditions on the prices of its inputs.
+
+\section{Restoring the missing bits}\label{restore}
+
+It remains to turn projected solutions into lists of full words.
+This is where a computation with a single factorization of each
+group would be insufficient. The order of the operations is important.
+First restore the exterior dyads. Then solve for bits on those same
+dyads. Only after all bits affecting the marked leg are fixed may
+one forget how a final pair factors.
+
+\subsection{A complete search for a correction}
+
+For a group of size two the matrix has rank two. Choose either order
+of any basis of its row space. The corresponding column coefficients
+are then unique. Up to simultaneous exchange of the two slots there
+are three choices, all tried. At nineteen this suffices by the
+six-slot cap. At seventeen we restore bases only for the spanning
+three-double case. The check in \sect{example413} shows that every group
+reaching that step has size at most two. Larger groups at earlier steps are
+handled by all multiplicity splits and a fresh solution at nineteen.
+
+To solve \eqref{eq:mask} exactly, fix any four-dimensional subspace
+of the first input. The left kernel of a rank-at-most-two matrix
+meets it in dimension at least two. Try all 35 planes in the four-space.
+Vanishing on the two members of a basis imposes eighteen linear
+equations on the \(m_i\). Solve by elimination, adding every linear
+combination of the homogeneous kernel to a particular solution.
+Compute the rank of the full residual for each answer and retain all masks of rank zero, one
+or two, removing duplicates only within the same problem.
+
+For independent selectors \(f_1,\ldots,f_d\) spanning \(J^*\), write
+\(x_j\in J\) for their dual basis and \(Y_j\) for the chosen
+extensions. With \(w_i\) any representative of the residue, the
+restored word is
+\begin{equation}\label{eq:restore}
+ W_i=w_i+\sum_{j=1}^d\bigl(m_{ji}+\ip{Y_j}{w_i}\bigr)x_j .
+\end{equation}
+Indeed it has the right residue and the prescribed evaluations.
+The second summand in parentheses removes the bits already present.
+The masks may be combined freely only on the \emph{same ordered}
+exterior dyads. The quotient equations and these \(d\) corrections
+then test a basis of all scalar output equations.
+
+\begin{claim}\label{calc:first}
+On the nineteen-position questions of Calculation~\ref{calc:domains},
+after solving, restoring equal groups and testing the eligible
+selectors, there are \(3{,}740{,}601\) restored bases and \(3{,}219{,}940\)
+first responses of rank two. None has rank zero or one.
+\end{claim}
+This is a statement about this particular extension problem. An
+unrestricted assertion of length at least nineteen at a pure plane
+would be false. Appendix~\ref{alg} gives two explicit length-eighteen
+expressions obtained from the seventeen-position calculation.
+
+\subsection{Handling all multiplicities}
+
+\step{One triple.}
+In the plane the labels are \(x,x,x,y\). A selector killing \(x\)
+leaves the single live dyad at \(y\), of rank one. This is excluded
+by Calculation~\ref{calc:first}.
+
+\step{One double.}
+Here the plane contains \(x,x,y,x+y\). The selector killing \(x\)
+sees the two singletons. For each first response try all six ordered
+rank-two decompositions into two dyads. Choose any complementary
+selector and name the singleton it kills \(y\). The order choices
+let either dyad play that role. Include the known dyad at \(x+y\)
+in the new target and solve \eqref{eq:mask} for the remaining double.
+Keep all ranks at most two. Even a completion with the wrong rank
+for an exact factorization can be left in a list of candidates for
+rejection by price. Require the full list to have 22 distinct labels.
+
+There is an optional saving here. With 22 distinct targets every wire
+must be one of them. On some ordinary grid all inputs must occur among
+the targets and adding available pairs to make targets must reach
+the entire list. The same is necessary after projection, retaining
+multiplicities for the input inclusion and allowing the zero residue.
+Only the \emph{second} correction for one double is screened this way.
+All axis sources are admitted regardless. An additional calculation
+omits this screen altogether. Both routes give no short leg of this
+pattern.
+
+\step{Two doubles.}
+Each independent selector isolating one double must have rank two by
+Calculation~\ref{calc:first}. Take all independent pairs of successful
+selectors, and for each take every pair of masks. The inside labels
+are the two dual vectors, twice each. For fixed bits one factorization
+of each final dyad sum suffices, since the marked list is unchanged.
+Keep the lists with exactly two doubles. The next case covers further
+repetitions.
+
+\step{Three or more doubles.}
+At a double, a shared companion would permit a merge to a single
+product, or cancellation to zero. Cancellation contradicts the
+length bound 22. A merge leaves an active identity of length 22
+with two other doubled labels. Split an input factor at one of those
+two labels, copying its marked value. Their plane would now contain
+at least five slots at length 23. This violates Proposition~\ref{prop:caps}.
+Thus every isolating selector has rank two. This proof uses no
+price estimate for length 22.
+
+For the nonpure three-spaces take every spanning triple of successful
+selectors on every restored basis and all products of their rank-two
+mask sets. Form the three doubled labels by duality and use
+\eqref{eq:restore}. Further repetitions are allowed. Include also
+the pure-axis lists of \app{axis} for exactly three doubles.
+This completes the enumeration before pricing. In particular we used a
+minimum-length argument only on quotients with the requisite
+lower bound.
+
+\section{Returning to ordinary coordinates}\label{price}
+
+\subsection{Which units are free?}
+Throughout the geometric calculation the marked coordinates may have
+changed by \eqref{eq:gl} and reflection. The free units in the original
+computation now form a grid
+\[
+                 \{p_iq_j^\top:0\le i,j<3\},
+\]
+where \(p,q\) are bases of \(\F^3\). Conversely every such grid occurs
+by an invertible change. The order within a basis and interchange of
+the two bases up to transpose leave the pricing problem unchanged.
+There are \(168/6=28\) unordered bases, so it suffices to test 784
+grids. For each, expand the labels in its nine units and apply the
+following test in ordinary coordinates. This is a separate calculation
+on one leg with unpriced companions. When two legs are used together
+we return to a common frame.
+
+For instance, take row 0 again. Its nineteen distinct targets include
+eight coordinate units. Apply the invertible operation adding row 0
+of every matrix to row 1. In the new coordinates the only ordinary
+units among the targets are \(8,16,64,128,256\). Counting from the
+standard units there would demand fourteen gates at once, rejecting a
+row that actually has a thirteen-gate tape. The image of the original
+grid under this same row addition is one of the 784 grids.
+
+\phantomsection\step{Returning to row 0.}\label{return-example}
+Follow the same triples as on page~\pageref{graph-example}. Undo
+the row and column permutations used for the graph, keeping the
+marked output \(U\) of the example. In \eqref{eq:gl} take
+\(L,J,R\) with masks \(275,161,465\), respectively. This fixes
+\(H=\langle1,2,8\rangle\) as a space. Clearing its bits gives the
+least sorted image under its stabilizer,
+\[
+ 4,4,16,32,36,48,64,128,256,288,288,352,432,448,480,496,496 .
+\]
+The inside doubles are now \(1,2,9\). For example, at residue 288
+one grouped answer gives the pairs
+\((420,438),(384,320)\). Restoring another basis gives
+\[
+ (420,246,296),\qquad (36,320,297)
+\]
+in full direct order. The dyad sum is unchanged, since
+\(438\mathbin{\mathrm{xor}}320=246\) and
+\(384\mathbin{\mathrm{xor}}420=36\). The two output words are
+different. In the order \(1,2,8\) on \(H\), the selectors with
+evaluation vectors \((0,1,0),(0,0,1),(1,0,1)\) isolate \(2,9,1\),
+respectively. Taking their bits from the transported triples recovers
+the exterior words by \eqref{eq:restore}.
+
+Finally the columns of \(L\) are \(1,3,4\) and the rows of \(R\)
+are \(1,2,7\), in three-bit notation. Their outer products give
+the transported units. Expansion in this grid gives all 23 entries
+of row 0, including multiplicities. This follows one solution from
+a question at seventeen back to the original list. The coverage
+argument requires every possible question and restoration.
+
+\subsection{When can a sum be shared?}
+
+Let \(N\) be the set of distinct nonunit targets and \(q=|N|\).
+Each costs at least one gate. Remove zero or duplicate gates by
+substitution, including simplification of any zero inputs. A tape
+of length at most \(g\) has at most \(g-q\) other gates, called
+helpers. A helper can itself use a helper.
+
+Start with the nine units available. Repeatedly add any missing
+target which is the XOR of two available words. This closure costs
+one of the already reserved gates per new target. It is safe to
+advance such a gate in any solution, reusing its value when it was
+originally produced. If closure stops short and the helper allowance
+is positive, try every new nonzero XOR of two available words as
+one helper, close again and continue with the allowance reduced by
+one. The first helper in any successful continuation has its parents
+available after closure. Induction on the allowance proves
+completeness. The method imposes no order on helpful cancellations.
+
+\newpage
+\begin{claim}\label{calc:price}
+At budget thirteen the preceding tests give exactly the 32 ordinary
+rows of \(\Sset\) in \app{cert}. Each has a witnessing active identity
+and a thirteen-gate tape. Each has 72 ordinary images, disjoint across
+rows. The numbers of rows with two, three and four doubles are
+\(3,21,8\), respectively.
+\end{claim}
+
+\begin{lemma}\label{lem:barriers}
+Every row in \(\Sset\) costs at least thirteen.
+\end{lemma}
+\begin{proof}
+Nineteen representatives have thirteen distinct nonunit targets.
+Twelve have twelve. In each of these twelve, target closure from the
+units stalls. The closure is a \emph{barrier}, a set containing all
+units, missing a target, and closed under XOR whenever the result is
+a target. The first wire outside a barrier must be a helper.
+
+There remains row 0, with eleven nonunit targets. Its initial closure
+consists of the units and
+\[
+                44,48,52,292,300,308,364.
+\]
+Call this set \(C\). Two further barriers are
+\(C\cup\{438,502,503\}\) and \(C\cup\{448\}\).
+For every \(h=x+y\) with \(x,y\in C\) and \(h\notin N\), one of
+these three barriers \(T\) satisfies
+\[
+             t\in T,\quad t+h\in N\ \Longrightarrow\ t+h\in T.
+\]
+This small check takes just the pairs from the displayed sixteen
+words, including the nine units. Thus \(T\cup\{h\}\) is still a
+barrier. Applying this to the first escape from \(C\) forces a second,
+different helper. Ordinary permutations and transpose preserve the bound.
+\end{proof}
+
+\step{Conclusion of the one-leg proof.}
+Start with any active identity and a tape in \eqref{eq:S}.
+Lemma~\ref{lem:entry} places it in one of the cases of \sect{questions}.
+The quotient, restoration and pricing steps all retain a representative
+of its marked leg in the original grid. Calculation~\ref{calc:price}
+therefore proves \eqref{eq:S}. Checking the 32 tapes alone would
+only have given the opposite direction. Lemma~\ref{lem:barriers}
+gives the price floor, and the two multiplicity bounds used in the
+duplication argument follow from the rows.

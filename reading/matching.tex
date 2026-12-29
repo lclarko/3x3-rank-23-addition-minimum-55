@@ -1,0 +1,165 @@
+\section{Putting two short legs together}\label{match}
+
+The inclusion \eqref{eq:S} forgets which partners went with a
+short list. We now discard even the witnesses for the 32 rows and
+start with the multisets in \sect{shorttable} alone. Given two
+of them, we must allow every alignment of their common index,
+every pairing of their occurrences and every possible third label.
+A pair may occur in a formula never used to exhibit either row.
+This is why \eqref{eq:M} is a separate calculation.
+
+We need only the third multiset up to ordinary equivalence.
+In fact two rounds of necessary tests force all 23 triples up to
+slot order in each surviving placement.
+
+\subsection{A pair that works}\label{match-example}
+
+Take short row 0 on \(U\) and the transpose of row 8 on \(V\), with
+the inner coordinates aligned in their given order. In direct order
+the following are all the triples, grouped in columns for reading.
+\begin{center}
+\input{example-data}
+\end{center}
+For instance, fix \(A\) at the unit in cell \(00\). Exactly the
+triples
+\[
+                      (1,1,1),\quad (1,4,4),\quad (503,2,2)
+\]
+contribute. They put the first row of \(B\) in the first row of
+the answer. These three products are just enough for a rank-three
+map. If one of them also contributed to the wrong cell, the other
+two, which read different entries, could not correct it.
+Testing all 81 pairs of input units gives the entire tensor.
+
+The last column of each triple gives, after removing units, the set
+\[
+ \{3,9,18,24,36,40,72,104,130,192,360,384,386,390,418,424\}.
+\]
+Each of these sixteen words has to be created at a different gate.
+The two input tapes fit in 26 gates, but the third side cannot fit in
+fourteen. We show that the same obstruction occurs for every possible
+placement.
+
+\subsection{Tight contractions}
+
+We use the placement convention of \sect{longtable}.
+Use ordinary permutations to fix the row index of \(U\), the column
+index of \(V\), and the common inner index as it appears in \(U\).
+There are still six ways for the inner index of \(V\) to be aligned
+with it. Independently, either list may occur transposed relative to
+its representative. A transpose here describes the placement of a
+multiset. We have not assumed that transposing just one factor
+preserves the tensor. We must therefore test
+\[
+                        32^2\cdot 2^2\cdot 6=24{,}576
+\]
+ordered placements. This uses no change of coordinates on one side
+that should also have been made on the other.
+
+For a probe \(Y\) on \(U\) the contracted map is \(M:B\mapsto YB\).
+Say the probe is \emph{tight} if exactly \(3\rank Y\) slots hit it,
+counting a repeated label each time. In flattened coordinates write
+\(w_i\) for the output vector. On the hit set,
+\[
+       M=\sum_i w_i v_i^\top,\qquad
+       M^\top:D\longmapsto Y^\top D.
+\]
+Since the number of summands equals the rank, the \(w_i\) form a
+basis of \(\im M\) and the \(v_i\) a basis of \(\im M^\top\).
+Choose any \(d_i\) with \(M^\top d_i=v_i\). Expansion in the second
+basis gives
+\begin{equation}\label{eq:dual}
+                           d_i^\top w_j=[i=j].
+\end{equation}
+The choice of preimage has no effect on these pairings. On \(V\) use
+\(A\mapsto AY\), with adjoint \(D\mapsto DY^\top\) and opposite
+form \(u_i\).
+
+For each oriented list enumerate the 511 nonzero probes and their hit
+sets. Every label in these lists is hit by some tight probe. This
+finite check has a useful consequence. An ordered pair \((U_i,V_i)\)
+cannot occur twice, since a tight probe hitting its first member would
+see two equal members of a basis on the second leg. Either label alone
+may occur twice.
+
+\subsection{Two simultaneous rounds}\label{rounds}
+
+For each distinct label pair \((x,y)\) try every nonzero output \(w\).
+For each hitting tight probe on the first side require \(y\) in the
+adjoint image, \(w\) in the image and the diagonal equality
+in~\eqref{eq:dual}. Impose the corresponding tests on the other side.
+Delete the placement if any label has fewer distinct possible pairs
+than its multiplicity. Each remaining pair carries a set of possible
+outputs.
+
+Now perform the following round twice, taking all tests in a round on
+the sets at its start.
+\begin{enumerate}
+\item For a candidate \((x,y,w)\) count its own pair once. For each
+different pair \((p,q)\), a shared label must occur at least twice.
+\item Count \((p,q)\) once if some surviving output \(s\) there satisfies
+both cross equalities of \eqref{eq:dual} with \(w\) for every tight
+probe on either side hitting both pairs. Here the cross equalities
+are \(d_i^\top w_j=d_j^\top w_i=0\).
+\item At \emph{each} first and second label, count the incident pairs
+so obtained. Delete the candidate if any count falls below the
+multiplicity of that label.
+\end{enumerate}
+In a genuine identity every term passes the initial test. If all
+23 terms are present at the start of a round, the other 22 actual
+terms supply the required distinct supporting pairs for each term.
+All 23 are therefore still present at its end. Different potential partners need not be
+mutually compatible at this step. The following outcome is what lets
+us stop.
+
+\begin{claim}\label{calc:match}
+The counts over all placements are as follows. The last two columns
+include placements that have fallen below 23 pairs.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Stage & Placements with \(\ge23\) pairs & Pairs & Triples\\
+\midrule
+Initial test&250&22,705&256,409\\
+First round&14&1,777&1,843\\
+Second round&14&322&322\\
+\bottomrule
+\end{tabular}
+\end{center}
+After the second round every placement is empty or has exactly 23
+triples on 23 different pairs. In each nonempty case the two input
+multisets are correct, all 729 binary coefficients agree, and the
+third multiset belongs to \(\Lset\) and has sixteen distinct nonunits.
+\end{claim}
+
+For the last test, sort the third list and compare with all 72
+ordinary images of each long row. The individual placements and row
+matches are printed in \app{cert}. The fourteen are placements, with
+no quotient by symmetries of complete formulas. Since any solution
+must use 23 distinct pairs, the surviving triples are forced up to
+order. This proves \eqref{eq:M}. It is the final count of distinct
+pairs and the singleton output at each that make the local tests
+decisive here. In each of the fourteen placements the sixteen
+distinct nonunits require at least sixteen gates. A program of cost
+54 would leave at most fourteen. We need no schedule for the third leg.
+
+A different check starts afresh with the two input lists. Admit
+a pair \((x,y)\) if \(y\) belongs to the adjoint image of every
+tight first probe hitting \(x\), and \(x\) belongs to the adjoint
+image of every tight second probe hitting \(y\). At this stage we
+test neither output values nor the equations \eqref{eq:dual}.
+Check that each label has enough distinct possible partners.
+For each first label choose a subset of these second labels of the
+required size. Two second labels hit together by a tight second
+probe cannot share a first label. Reject subsets violating this rule.
+There are 512 placements with nonempty domains. Process the first
+labels in increasing number of subsets, trying every subset still
+available. Decrement the second multiplicities, disallow dependence
+of opposite forms in any tight set and continue.
+
+At a full matching the \(u_i\otimes v_i\) are independent.
+In a relation, contraction by a tight probe forces every coefficient
+on its hit set to vanish, and the sets cover the slots. Solve all
+nine output slices in this basis. Of 64 complete pairings reaching
+this test, 50 fail membership and the other fourteen give exactly the
+same triples. This finishes the lower bound of Theorem~\ref{thm:min}.

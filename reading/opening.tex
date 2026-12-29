@@ -1,0 +1,127 @@
+\begin{abstract}
+The minimum number of additions and subtractions for multiplying two
+arbitrary \(3\times3\) integer matrices with exactly 23 bilinear products
+is 55. We use ordinary coordinates, separate linear preparations and a
+linear decoder, with free signs and reuse. Karunaratne and Idamekorala
+give a program attaining 55, as does Sidebottom. Our proof of the
+lower bound is computer-assisted. After reduction modulo two and reversal
+of the decoder, a saving of one addition with all 23 products live
+would require two lists of linear forms costing thirteen XORs each.
+We classify the multisets on one short leg with both partners
+unrestricted. From the 32 resulting rows alone, two rounds of local
+tests recover all compatible triples for two short legs.
+Pairs of short lists do occur. Each forces sixteen distinct nonunit
+forms on the third list, where only fourteen gates remain. A duplication
+argument handles a lost product. Lean checks the upper bound and the
+transfer from 167 cited inequalities and two coverage statements
+proved here by mathematical arguments and finite computation.
+\end{abstract}
+
+\paperkeywords{Matrix multiplication \(\cdot\) additive complexity \(\cdot\)
+bilinear algorithms \(\cdot\) linear circuits}
+
+\startbody
+\section{Introduction}\label{intro}
+I spent a long time looking for a way to multiply two \(3\times3\)
+matrices with 23 products and 54 additions. There was only one addition
+to save. With a particular formula in hand, the question was where a
+sum could be shared, or where a different choice of products might make
+one of the sums disappear. A negative answer for that formula still left
+the next formula to try.
+
+I began to ask a different question. \emph{What would any program
+using 54 additions have to look like?} Even a formula we have never
+seen must supply the arguments of every product and recover the nine
+entries of the answer. Reading the output calculation in reverse puts
+all three tasks on the same scale.
+
+Consider a list of binary linear forms on nine variables. Start with
+the variables and repeatedly add two available forms modulo two.
+Each step is an exclusive or, abbreviated XOR. We call the minimum
+number of steps the \emph{price} of the list. For example,
+\(x+y,x+y+z,x+y\) cost just two steps. We can reuse \(x+y\) freely, but we must
+remember both occurrences when pairing the factors of the products.
+
+Reduce the proposed program modulo two. Suppose all 23 products
+are live. The decoder goes from 23 inputs to nine outputs. In reverse
+we add the contributions at each wire, so a wire used \(d\) times
+costs \(d-1\) gates. Each gate contributes two uses and each output
+read contributes one. With \(g\) gates after pruning there are \(2g+9\)
+uses at \(g+23\) wires. Reversal therefore saves \(23-9=14\) gates
+(Lemma~\ref{lem:reverse}). The two input lists and the reversed
+output list are the three \emph{legs} of a single multiplication
+formula. Their prices can sum to at most \(54-14=40\).
+We shall prove that each costs at least thirteen.
+The only possibilities left, up to order, are
+\[
+                    (13,13,13)\qquad\text{and}\qquad(13,13,14).
+\]
+\newpage
+It would be natural to try to exclude two thirteens. That assertion
+would be false. In fact the first example in \sect{match} has two such
+legs. What goes wrong is visible on the third leg even before we try
+to schedule its additions. It asks for sixteen different forms other
+than the nine inputs. In the original accounting, every program with
+two such short legs and 23 live products costs at least
+\(13+13+16+14=56\). This extra unit comes from having \emph{two} short legs.
+A forward sum of \(13+14+14\) would give exactly the required
+\(55-14=41\).
+
+\subsection{The question in relation to earlier work}
+I obtained this result independently. During final preparation
+of this manuscript, I learned of a preprint by
+Shetty~\cite[Theorem~1]{shetty} stating the same minimum of 55 for programs
+using at most 23 bilinear products. With 23 live products, both
+arguments start with one short list of linear forms and leave the
+costs of its partners unrestricted. Shetty retains full triples in a finite table and
+checks a lower bound on their joint cost in compatible coordinates~\cite[Sections~2.2
+and~2.3]{shetty}. The accompanying archive also states that when two
+legs cost at most thirteen XORs each, the third requires at least
+sixteen~\cite[\texttt{vital\_prices}]{shettydata}. Here I classify the
+32 short multisets up to ordinary equivalence. From two such multisets
+alone I recover the compatible triples and show that they force
+sixteen distinct nonunit forms on the third leg.
+
+A search for products and a search for shared sums answer different
+questions. Heule, Kauers and Seidl~\cite{hks} used satisfiability to
+find multiplication schemes. Perminov~\cite{perminov} combined changes
+of scheme with the extraction of common subexpressions.
+Karunaratne and Idamekorala~\cite[Theorem~1 and Proposition~2]{ki}
+give 55 additions and prove optimality for their chosen orientation
+of Perminov's CN122 tensor. Sidebottom~\cite[Appendix~A]{side} gives
+a 55-addition program and reproducible minimization computations.
+We count sums for conversions to and from other bases.
+
+Rudich and Rousseau~\cite{rr,rrlean} bound the number of products
+when one input is confined to a subspace. We use these bounds to
+control concentrations of forms. Tomar, Rousseau and Rudich~\cite{trr}
+report multiplicative rank 23 over \(\F\) and the integers, and at
+least 50 additions with sharing. We treat a lost product directly.
+My earlier lower bound is 53~\cite{clark}. We use its program model,
+numerical reduction and upper circuit. Neither its additive conclusion
+nor its four list inclusions is needed.
+
+\subsection{How to read the proof}
+Section~\ref{model} reduces the problem to \eqref{eq:S} about one
+leg and \eqref{eq:M} about two. For the obstruction on the third
+leg one can go straight to the example on page~\pageref{match-example}.
+\begin{center}\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Question & Argument & Page\\
+\midrule
+What must repeat on a short tape? & Lemma~\ref{lem:entry} & \pageref{lem:entry}\\
+How does a leg reach the printed rows? & Section~\ref{guide} & \pageref{guide}\\
+Which projections must be solved? & Calculation~\ref{calc:domains} & \pageref{calc:domains}\\
+Can the missing coefficients be restored? & Section~\ref{restore} & \pageref{restore}\\
+Which lists fit in thirteen gates? & Section~\ref{price} & \pageref{price}\\
+Can two such lists share an index? & Calculation~\ref{calc:match} & \pageref{calc:match}\\
+How can the computations be checked? & Section~\ref{verify} & \pageref{verify}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Appendices~\ref{rectangle}--\ref{alg} prove the geometric reductions
+and give enumeration details. The integer program, explicit lists
+and numerical data are in Appendices~\ref{cert} and~\ref{num}.
+
+\newpage

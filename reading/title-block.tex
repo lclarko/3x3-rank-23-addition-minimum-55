@@ -1,0 +1,100 @@
+% Title layout adapted from Lane Clark, Zenodo 25701317, reading/manuscript.tex.
+% Version metadata. The ORCID vector attribution is preserved below.
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hmargin=27mm,top=25mm,bottom=26mm,includeheadfoot,
+            headheight=14pt,headsep=5mm,footskip=8mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,microtype}
+\usepackage[unicode,hidelinks,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1]{hyperref}
+\hypersetup{pdfauthor={Lane Clark},
+  pdftitle={The minimum is 55 additions. Rank-23 multiplication of 3 \texttimes{} 3 integer matrices in the ordinary basis},
+  pdfsubject={Preprint. Version 1. 29 December 2026},
+  pdfkeywords={matrix multiplication, additive complexity, bilinear algorithms, reproducible computation, Lean}}
+\newcommand{\maintitle}{The minimum is 55 additions}
+\title{\maintitle\\[4pt]
+  \large\normalfont Rank-23 multiplication of \(3\times3\) integer matrices in the ordinary basis}
+\author{Lane Clark}
+\date{Preprint\enspace\(\cdot\)\enspace v1\enspace\(\cdot\)\enspace 29 December 2026}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\maintitle}
+\fancyhead[R]{\small Lane Clark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.27pt}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .5pt}
+\linespread{1.035}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}
+  {-2.6ex plus -.6ex minus -.4ex}{1.12ex plus .3ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}
+  {-2.1ex plus -.5ex minus -.3ex}{.92ex plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand{\@maketitle}{\par\begingroup\centering
+  {\LARGE\bfseries\@title\par}\vskip 1.05em
+  {\large\@author\kern.3em\linkedid\par}\vskip .18em
+  {\small\href{mailto:research@clustroid.ca}{\texttt{research@clustroid.ca}}\par}\vskip .24em
+  {\small\@date\par}\endgroup\vskip 7pt}
+\makeatother
+% The linked vector mark uses the published title block.
+\newcommand{\ink}[1]{\ifdefined\XeTeXversion\special{pdf:content #1}\else
+  \ifdefined\pdfextension\pdfextension literal {#1}\else\pdfliteral{#1}\fi\fi}
+% A vector-only box needs an explicit annotation with xdvipdfmx.
+\newcommand{\linkedid}{%
+  \ifdefined\XeTeXversion
+    \special{pdf:ann width 10.08bp height 9.28bp depth .8bp
+      << /Subtype /Link /Border [0 0 0]
+         /A << /S /URI /URI (https://orcid.org/0009-0007-3752-2848) >> >>}%
+    \orcidmark
+  \else
+    \href{https://orcid.org/0009-0007-3752-2848}{\orcidmark}%
+  \fi}
+% ORCID iD icon, ORCID/orcid-angular, src/assets/vectors/orcid.logo.icon.svg
+% Git blob 8aec5959e5a713db6aef4c4ed7a74783cc7a56a0, original geometry and colours.
+\newcommand{\orcidmark}{\raisebox{-.8bp}[9.28bp][.8bp]{\makebox[10.08bp][l]{\ink{q .14 0 0 -.14 0 10.08 cm
+.6509803922 .8078431373 .2235294118 rg
+72 36 m
+72 55.884375 55.884375 72 36 72 c
+16.115625 72 0 55.884375 0 36 c
+0 16.115625 16.115625 0 36 0 c
+55.884375 0 72 16.115625 72 36 c
+h f
+1 0 0 1 18.868966 12.910345 cm 1 1 1 rg
+5.03734929 39.1250878 m 0.695429861 39.1250878 l 0.695429861 9.14431787 l 5.03734929 9.14431787 l 5.03734929 22.6930505 l 5.03734929 39.1250878 l h f
+11.409257 9.14431787 m
+23.1380784 9.14431787 l
+34.303014 9.14431787 39.2088191 17.0664074 39.2088191 24.1486995 c
+39.2088191 31.846843 33.1470485 39.1530811 23.1944669 39.1530811 c
+11.409257 39.1530811 l
+11.409257 9.14431787 l
+h
+15.7511765 35.2620194 m
+22.6587756 35.2620194 l
+32.49858 35.2620194 34.7541226 27.8438084 34.7541226 24.1486995 c
+34.7541226 18.1301509 30.8915059 13.0353795 22.4332213 13.0353795 c
+15.7511765 13.0353795 l
+15.7511765 35.2620194 l
+h f
+5.71401206 2.90182329 m
+5.71401206 4.441452 4.44526937 5.72914146 2.86638958 5.72914146 c
+1.28750978 5.72914146 0.0187670918 4.441452 0.0187670918 2.90182329 c
+0.0187670918 1.33420133 1.28750978 0.0745051096 2.86638958 0.0745051096 c
+4.44526937 0.0745051096 5.71401206 1.36219458 5.71401206 2.90182329 c
+h f
+Q}}}}
+% Match the title and abstract spacing without changing the body geometry.
+\AddToHook{env/abstract/begin}{\setlength{\topsep}{7pt}}
+\newcommand{\paperopening}{%
+{\linespread{1.04}\selectfont
+ \settoheight{\topskip}{\LARGE\bfseries\maintitle}%
+ \addtolength{\topskip}{1mm}%
+ \maketitle}}
+\newcommand{\paperkeywords}[1]{\noindent{\small\textit{Keywords}\quad #1\par}}
+
+% The front matter keeps the original settings. At 10.5 pt, the
+% proportional baseline is 13.04 pt. The body spread is 0.97 x 1.035.
+\DeclareMathSizes{10.5}{10.5}{8}{8}
+\newcommand{\startbody}{%
+  \let\articlebody\normalsize
+  \renewcommand{\normalsize}{\articlebody\fontsize{10.5}{13.04}\selectfont}%
+  \linespread{1.00395}\normalsize}

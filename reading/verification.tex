@@ -1,0 +1,144 @@
+\newpage
+\section{Verification and scope}\label{verify}
+
+For the third-leg obstruction when two legs are short, start with
+\app{cert} and \sect{rounds}. For the universal quantifier follow a putative short
+leg through \sect{guide}. A check confined to successful rows cannot
+detect a family omitted before the first question is asked.
+
+\subsection{What the finite checks compare}
+The runs below compare different objects. The signed circuit uses
+integer coefficients. The remaining rows concern binary formulas.
+The short run Q checks supplied witnesses, searches independently
+at budget twelve and performs the two rounds. Lean checks the
+explicit barriers. R regenerates the square, charts, bases and
+seeds and the deletion calculation of \sect{deletion}.
+
+The primary run generates its own questions before comparison
+with stored lists. D reconstructs the domains by other enumerations,
+including reverse traversal of bases and a calculation without
+the exchange preference. O solves in the opposite input order.
+B reconstructs bits from second-input kernels and also omits
+the one-double screen. See \sect{cross} for the comparisons.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}p{.195\linewidth}p{.285\linewidth}p{.342\linewidth}l@{}}
+\toprule
+Input & Reduction & Check & Run\\
+\midrule
+Signed circuit & \raggedright Evaluate the three tapes &
+\raggedright 55 gates, 729 coefficients & Q\\
+Conditions & \raggedright Orbits and preimages (\sect{bounds}) &
+\raggedright 496 orbits, 197,872 incidences & R\\
+Square lists & \raggedright Ranks and paired spans (\app{charts}) &
+\raggedright 504 formulas, 58 charts & R\\
+Chart bases & \raggedright Independent subsets, correction masks &
+\raggedright 1,865,292 bases, 87,222 seeds & R,D\\
+Marked spaces & \raggedright Stabilizers and lifts (Apps.~\ref{arms}--\ref{alg}) &
+\raggedright 44,440 and 236,112 questions, including empty cases & D\\
+Quotient lists & \raggedright Group sums in a common frame (\sect{solve}) &
+\raggedright Equal sets and selectors per question & O\\
+Restored groups & \raggedright Affine kernels (\sect{restore}) &
+\raggedright Same marked lists, no low first rank at nineteen & B\\
+Marked lists & \raggedright All grids and helper sets (\sect{price}) &
+\raggedright 532 links to 32 short rows & D\\
+Pairs of rows & \raggedright Shared index and forced triples (\sect{rounds}) &
+\raggedright 14 placements, all covered by the long rows & Q\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These checks share the restricted bounds and the reduction to the
+geometric cases. O begins with generated questions and B with grouped
+answers. Agreement there cannot detect an omitted question common
+to both runs. Conversely, a domain comparison cannot certify that
+each question was solved correctly. A timeout or interrupted traversal
+provides no negative answer.
+
+\subsection{Replaying the computations}\label{replay}
+The v1 companion at \zen{25727730} includes the code,
+certificates and \texttt{evidence.json}, an index of claims and checks.
+
+The \href{https://github.com/lclarko/3x3-rank-23-addition-minimum-55}{GitHub repository}
+also provides \href{https://github.com/lclarko/3x3-rank-23-addition-minimum-55/actions}{GitHub Actions workflows}
+for the reader checks, Lean kernel replay and finite enumeration.
+Start in \texttt{evidence/}, which contains \texttt{proof55/}.
+Set \texttt{PY} to the absolute path of
+standard CPython 3.15.1, with assertions enabled and
+\texttt{PYTHON\_JIT=0}. For the two rounds run
+\begin{center}
+\texttt{"\$PY" -B -IS proof55/replay.py force}
+\end{center}
+The following are arguments after the same driver name. Run them in
+order, with new work directories on a POSIX host and a C++20 compiler.
+The final check reopens the completed primary directory.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Scope & Arguments\\
+\midrule
+Q, including the two rounds & \texttt{quick}\\
+R, initial calculations & \texttt{roots ../verify-roots}\\
+Primary traversal & \texttt{finite ../verify-main}\\
+D, alternative domains & \texttt{coverage ../verify-cover -{}-finite ../verify-main}\\
+O, grouped equations & \texttt{opposite ../verify-other -{}-finite ../verify-main}\\
+B, missing bits & \texttt{bits ../verify-bits -{}-finite ../verify-main}\\
+Receipt and output identities & \texttt{recheck ../verify-main}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Require all 108 primary jobs, their logs and 171 data files. The
+other inventories have 39, 33 and 34 files respectively, plus 22
+unscreened streams in B. The companion's \texttt{REPRODUCE.md}
+gives resource limits, separate wire and rectangle checks and the
+pinned Lean build.
+
+\subsection{What the formal theorem says}
+With the notation of \sect{model}, the formal implication is
+\[
+   \bigl(\text{167 restricted inequalities}\bigr)
+   \ \land\ \mathrm{(S)}\ \land\ \mathrm{(M)}
+        \quad\Longrightarrow\quad \text{signed minimum }55 .
+\]
+The two inclusions are \texttt{SingleCoverage} and
+\texttt{MatchingCoverage}. In trace order the third word is
+\(W^\top\). The formal frame maps the nine units to a permuted
+or transposed grid and preserves XOR. Injectivity makes the index
+maps permutations. Linearity fixes the action on nine-bit words.
+Conversely such a permutation extends by fixing higher bits.
+List permutation preserves multiplicity.
+
+\step{Numerical input and transfer.}
+In Lean, \texttt{Price55.by\_citation} takes the selected lower
+statements (\texttt{Cited.Projected}) and the two inclusions.
+Alternatively \texttt{Price55.via\_twelve} takes the twelve
+transcribed statement bodies in place of their selected components.
+The bridge checks the extraction of the lower parts and their
+meaning for the binary formulas. The numerical reduction includes
+the separate argument at 321 and the length bound at 495.
+The cited source proofs remain external. The kernel checks the
+short-row barriers, duplication, long-row demand and transfer to
+the signed model. It checks the integer program giving the upper
+bound without numerical or coverage assumptions. The operational
+development uses the binary circuit and transposition results of
+Tomar~\cite{tomar} as adapted in~\cite{clark}. Neither the earlier
+53-addition conclusion nor its four list inclusions is a premise.
+
+\step{Separate wire argument.}
+The wire development checks Lemma~\ref{lem:cut} and the collision
+implications on supplied subspace and wire data. To see the role
+of \texttt{Dense} in \texttt{entry/Zone.lean}, intersect any
+XOR-closed linear space there with the nine-bit words. If it misses
+at most \(2,5,8\) slots of the whole list, respectively,
+Lemma~\ref{lem:visible} bounds its codimension by \(0,1,2\),
+respectively. One representative per coset then gives at most
+\(1,2,4\) representatives. These are precisely the requirements of
+\texttt{Ceiling}. The choice of spaces and the remaining data of
+Lemma~\ref{lem:entry} still require the mathematical argument.
+
+The wire argument is separate from the transfer. The four additional
+caps of \sect{bounds}, the geometry and the computations proving
+\eqref{eq:S} and \eqref{eq:M} remain outside the main kernel check.
+An axiom report for a conditional theorem does not discharge its
+premises. No classification of equality cases is needed.
+\label{mainend}

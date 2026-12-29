@@ -1,0 +1,325 @@
+\section{Where a short tape must repeat}\label{entry}
+
+Place the chosen leg at \(W\) and let its 23 target occurrences lie on
+a tape of at most thirteen gates. The tape can contain at most 22
+wires, inputs included. At least one value is requested twice. We will
+turn that single saving into information about whole groups of products.
+
+For \(D\le\M\), the \emph{occupancy} \(m(D)\) counts slots with
+\(W_i\in D\). Two slots exterior to \(D\) \emph{collide} if they have the
+same nonzero residue in \(\M/D\). Their values may be equal. Adjoining
+the common direction to \(D\) increases dimension by one and occupancy
+by at least two. The reason this is useful is that we have upper bounds
+on occupancy independently of any tape.
+
+\subsection{From restricted products to occupancy}\label{bounds}
+For a subspace \(D\), let \(b(D)\) be a certified lower bound on the
+number of products for \(AB\bmod D\). Projecting the output kills
+every slot in \(D\). Hence, at any length,
+\begin{equation}\label{eq:outside}
+                         n-m(D)\ \ge\ b(D).
+\end{equation}
+
+\step{Which input is restricted?}
+In the 167 lower bounds we cite from Rudich and
+Rousseau~\cite{rr,rrlean}, the \emph{first input} satisfies linear
+conditions. Here we have removed directions from the \emph{output}.
+For \(Y\in D^\perp\) and arbitrary \(X\in\M\), put \(B=X^\top\)
+in \eqref{eq:identity}. Pair with \(Y\) and use nondegeneracy in
+\(A\) to pass from the first line to the second.
+\[
+ \begin{aligned}
+ \ip{YX}A=\ip{Y}{AX^\top}
+    &=\sum_{W_i\notin D}\ip{W_i}Y\,\ip{V_i^\top}X\,\ip{U_i}A ,\\
+ YX&=\sum_{W_i\notin D}\ip{W_i}Y\,\ip{V_i^\top}X\,U_i .
+ \end{aligned}
+\]
+Thus the same \(D\) gives the conditions, and the displayed list
+has \(n-m(D)\) positions. Conversely extend any first forms from
+\(D^\perp\) to \(\M\) and read the calculation backwards.
+Agreement against every \(Y\in D^\perp\) is agreement modulo \(D\).
+On the first leg itself one can simply restrict \(A\) to \(D^\perp\).
+
+An outside-count inequality valid at all lengths also gives the
+quotient bound. Lift a quotient formula arbitrarily. The remaining
+bilinear error takes values in \(D\), so its expansion on pairs of
+coordinate units supplies correction terms entirely in \(D\).
+
+The stars in \app{num} identify the exact lower components we cite.
+They apply over \(\F\) at arbitrary length, with repetitions, zero
+terms and unrestricted partners. The reduction of~\cite{clark},
+given there including the separate argument at index 321, gives the
+full table and \(b(0)=22\). No addition bound enters this calculation.
+
+Two simple facts will be used repeatedly. If a formula has minimum
+length, the tensors obtained by pairing any two factors are linearly
+independent. A dependence would allow elimination of a summand by
+altering the third factors. In particular any input direction invisible
+to the required map is ignored by every corresponding form, since
+evaluation there gives such a relation. Also, if one input is varied
+and the corresponding slices of a tensor span dimension \(s\), there
+must be at least \(s\) summands. This is the \emph{flattening bound}.
+Each summand can supply only one direction in the space of slices.
+
+\step{The geometry behind the numbers.}
+A \emph{type} of subspace is an orbit under \(D\mapsto LDR\) and
+\(D\mapsto LD^\top R\), with \(L,R\) invertible. A \emph{pure axis}
+consists of all \(ab^\top\) for fixed nonzero \(a\) and variable \(b\),
+or its transpose. In suitable coordinates the axis is one whole row.
+A plane means a vector subspace of dimension two. A plane in a pure
+axis is called pure. The numbers 410 and 478 are the table indices
+of the axis and the pure plane, respectively. A type number only
+names an orbit. Its bounds are in separate columns. A word is recorded by the decimal integer with bit
+\(3i+j\) at row \(i\), column \(j\), starting at zero. For instance
+\(10\) has entries at \(01\) and \(10\). A list of generators below
+means their binary span.
+
+\begin{prop}[Occupancy profile]\label{prop:caps}
+For every active binary identity of length 23, on every leg, the
+following upper bounds apply.
+\begin{center}
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Dimension&0&1&2&3&4&5&6&7&8&9\\
+Types&1&3&14&68&162&162&68&14&3&1\\
+Maximum allowed&0&3&4&6&9&12&14&17&20&23\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only a rank-one point permits three copies. The complete sets of types
+allowed at four in a plane and six in a three-space are as follows.
+\begin{center}\small
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr}
+\toprule
+Plane&Basis&Three-space&Basis&Three-space&Basis\\
+\midrule
+478&1,2&410&1,2,4&416&1,2,96\\
+479&1,10&411&1,2,8&427&1,16,36\\
+480&1,16&413&1,2,32&428&1,16,96\\
+481&1,20&414&1,2,80&432&1,16,256\\
+482&1,84&&&&\\
+483&1,160&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+The initial bounds are \(23-b(D)\), with zero occupancy at zero.
+We detail the improvements, since using any estimate requiring cheap
+companions here could lose solutions.
+
+At least eleven outputs have nonzero last row. Indeed, let \(m\)
+such slots have last rows \(w_i\). Their \(V_i\) span nine dimensions.
+Otherwise some \(B\ne0\) gives \(aB=0\) for every last row \(a\).
+Consequently \(w_i\otimes V_i\) have rank at least nine, by selecting
+nine independent \(V_i\). The coefficients of the top six entries
+of \(A\) give relations among these pairs. For \(m=9\) all the \(U_i\)
+would lie in the last-row axis. For \(m=10\) they lie in that axis
+extended by at most one direction. The respective bounds in
+\eqref{eq:outside} are 15, and 14 for either possible rank of the
+extra direction. They allow at most eight and nine slots, respectively.
+This proves the assertion and gives cap twelve for the space missing
+a row (type 18).
+
+If \(D\) contains an entire row and \(b(D)\ge13\), equality in
+\eqref{eq:outside} is impossible at length 23. In that case the
+exterior terms are minimum for the quotient and ignore the
+corresponding input row. By rotating and reflecting the preceding
+eleven-slot result, at least eleven first forms use this row. At most
+ten inside slots are available. Apply this improvement to types
+\(28,88,91,92,248,249,410\).
+
+Four further changes give the caps used in the enumeration.
+Read across from the unrestricted bound through the row argument
+above to the additional argument in the last column.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Space & \(b\) & \(23-b\) & After rows & Final cap & Reason\\
+\midrule
+90, column and two directions & 12 & 11 & 11 & 10 & \sect{ninety}\\
+94, square and corner & 12 & 11 & 11 & 10 & \sect{corner94}\\
+410, pure axis & 15 & 8 & 7 & 6 & \sect{rectapply}\\
+478, pure plane & 18 & 5 & 5 & 4 & \sect{rectapply}\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular \(b=18\) at 478 permits five hits. It takes the
+rectangle argument to rule out the fifth in an active identity of
+length 23. That argument uses only the four quotient bounds
+\(15,14,14,11\) at \(410,248,249,87\). The nineteen terms outside
+a plane at four need not constitute a minimum quotient formula.
+
+It remains to check the orbits.
+Take all \(168^2\) pairs of invertible binary matrices, with and
+without transposition. Reduce each transformed basis to reduced row
+echelon form and compare least images. They are distinct across the
+table. The sum of the orbit sizes in dimension \(d\) is
+\mbox{\(\prod_{i=0}^{d-1}(2^9-2^i)/(2^d-2^i)\)}.
+This counts all subspaces by dividing the number of ordered
+independent tuples by the number of bases. Reading the resulting caps gives the displayed rows.
+Here and below we use the individual cap \(\bd(D)\), which can be
+smaller than the maximum in its dimension.
+\end{proof}
+
+\step{Changing a formula.}
+Suppose a plane holding four slots has two exterior labels equal
+modulo the plane. They cannot share \(V\). In tensor notation replace
+their sum by
+\begin{equation}\label{eq:replace}
+ U_1\otimes V\otimes(W_1+W_2)
+ +(U_1+U_2)\otimes V\otimes W_2 .
+\end{equation}
+If both terms survive, the first adds a fifth slot to the plane.
+Even if \(W_1=W_2\), so that the first term vanishes, all four
+old inside slots survive. Delete every zero term. For each lost
+position split an unchanged inside term, replacing an input \(u\)
+by \(z\) and \(u+z\) for \(z\notin\{0,u\}\) and copying both other
+factors. Each split adds one inside slot. We have again obtained
+an active identity of length 23 with at least five inside. Apply
+Proposition~\ref{prop:caps} to this \emph{new} identity. Its prices
+are immaterial. The same argument applies with \(U,V\) exchanged,
+or with six slots on a pure axis in place of four in a plane.
+
+\subsection{How many slots can a subspace hide?}\label{visibility}
+
+\begin{lemma}\label{lem:visible}
+In a binary identity of any length, a subspace of codimension at least
+\(k\), \(1\le k\le3\), misses at least \(3k\) slots on the chosen leg.
+\end{lemma}
+\begin{proof}
+Choose a \(k\)-space \(C\) of output probes annihilating the subspace.
+Keep the \(m\) slots detected by at least one probe. Let \(p,q\) be
+the dimensions of the sums of the column and row spaces of the matrices
+in \(C\). Then \(pq\ge k\). The \(U_i\) kept must span at least \(3p\)
+dimensions. Varying one row of \(B\) tests the corresponding column
+of \(A\) against all columns of probes, independently for each inner
+index. Likewise the \(V_i\) span at least \(3q\) dimensions.
+This suffices except when \(k=3,\ p=q=2\).
+
+Now \(C\) is a hyperplane in a two-by-two rectangle. Its defining
+functional has rank one or two. In the first case take the three cells
+other than the bottom right. The first forms restricted to the second
+input row span dimension three by the bottom left output. Set that row
+to a linear function of the first killing three independent forms.
+Both top cells are unchanged and need six further terms by flattening
+on the two columns of \(B\). Thus \(m\ge9\).
+
+In the second case take trace-zero probes. Exactly three nonzero ones
+have rank one, since for each \(u\ne0\) there is one nonzero \(v\) with
+\(v^\top u=0\). The other four have rank two. A scalar contraction by
+\(Y\) has matrix consisting, up to row and column ordering, of three
+copies of \(Y\) down the diagonal. It needs \(3\rank Y\) hits.
+Each retained term is hit four times. Thus
+\(4m\ge3\cdot3+4\cdot6=33\), giving \(m\ge9\).
+\end{proof}
+
+\subsection{A cut through the wires}
+We need to know how the two sides of a subspace can communicate on a
+tape. A wire on the inside may have been made by two exterior parents.
+It may instead have been used to make a new exterior wire. Both
+possibilities give the same relation among three values.
+
+\begin{lemma}[Intersection of wire spans]\label{lem:cut}
+For the wire values \(V_0\) of any XOR tape from the coordinate units,
+put \(I=\Span(V_0\cap D)\), \(E=\Span(V_0\setminus D)\). Then
+\[
+ I\cap E=\Span B_D,\qquad
+ B_D=\{x\in V_0\cap D:x=y+z,\ y,z\in V_0\setminus D\}.
+\]
+\end{lemma}
+\begin{proof}
+Initially the two spans are generated by disjoint subsets of a basis.
+Proceed gate by gate. If all three values are on the same side neither
+span changes. Otherwise exactly one value is inside. It is the sum
+of the other two. An inside output adjoins this value to \(I\) when
+it is already in \(E\). An exterior output adjoins the inside parent
+to \(E\) when it is already in \(I\), since the other parent is in
+\(E\). In both cases the intersection grows by at most the span of
+that inside value. Conversely every displayed sum belongs to both
+spans.
+\end{proof}
+
+We will also use a simple observation about isolated values. A nonzero
+wire \(x\) which is no sum of two nonzero wire values must first occur
+as an input. No other value can use its coordinate. The first different
+value using it would have to add \(x\) to a nonzero parent and hence
+express \(x\) as the sum of that parent and the result. By
+Lemma~\ref{lem:visible} a target of multiplicity at most two cannot
+be isolated, since at least three slots use any given coordinate.
+
+\subsection{From a repetition to six slots}\label{collisions}
+
+Write \(e=23-|\{W_i\}|\) for the excess of occurrences over distinct
+values. There are at most \(e-1\) nontarget wire positions, including
+unused inputs. In particular \(e\ge1\). A triple cannot coexist with
+any other repeated value by the plane cap. Otherwise the repeats are
+\(e\) distinct doubles.
+
+\begin{lemma}[Entry into the enumeration]\label{lem:entry}
+In any active 23-term binary identity, for a leg of price at most
+thirteen there is a three-space \(H\)
+holding six slots with an exterior collision. If \(e=1\) or \(2\),
+there is a plane \(K\subset H\) holding four slots and containing
+every repeat. Otherwise three doubled labels form a basis of \(H\).
+For \(e\ge4\) one may choose \(H\) nonpure.
+\end{lemma}
+\begin{proof}
+First let \(D\) have dimension \(r\le3\), be spanned by its \(2r\)
+target occurrences, and contain all repeats. Assume the exterior
+targets have distinct residues. Let \(a,b\) count nontarget positions
+inside and outside. In each occupied exterior coset choose one wire,
+preferring the target. Any sum in \(B_D\) is a sum of two differences
+from these representatives. Targets supply zero differences. Hence
+\[
+ h=\dim(D\cap E)\le b\le e-1-a
+\]
+by Lemma~\ref{lem:cut}, since \(I=D\). The inputs span \(\M\), so
+\(E\) has codimension \(r-h\). If \(h=0\), the \(2r\) inside slots
+cannot supply the \(3r\) slots required outside \(E\). Thus \(h>0\).
+
+For one double this is impossible. Starting at its point, adjoin the
+forced collision to obtain a plane with four slots, then a three-space
+with six, then a collision exterior to that space. Each occupancy is
+exact by Proposition~\ref{prop:caps}.
+
+For \(e=2\) we must have \(b=h=1,\ a=0\). A nonzero member of
+\(B_D\) is a target and lies in \(E\). In the plane of two doubles this
+hides two slots, leaving at most two outside \(E\) where three are
+needed. In dimension three it hides at least one, leaving at most five
+where six are needed. This last argument includes the triple case.
+
+To start that case, let \(x\) occur three times. The other twenty
+words have distinct nonzero residues modulo \(x\), by the plane cap.
+In fact three of the twenty sum to zero as actual words. Otherwise
+quotient by \(x\) and by the one possible nontarget wire. A gate using
+a killed value supplies no new residue. A gate involving just the
+twenty words cannot supply a new residue either, for it would give
+the forbidden triangle. Thus only the nine initial residues are
+available. Yet killing one extra direction removes at most one of
+the twenty and identifies the remainder at most in pairs. At least
+ten nonzero residues remain. The resulting triangle spans a plane
+missing \(x\). Together with \(x\) it gives six slots in three
+dimensions, and \(x\) with any vertex gives the desired plane at four.
+
+For exactly three doubles, their values are independent by the plane
+cap. Take their span as \(D\). Under the no-collision assumption
+\(h\le2-a\), so \(a\le1\). If \(a=0\), each double must be a sum
+of two nonzero exterior wires by the isolated-value observation and
+independence. Hence \(h=3\), impossible. If \(a=1\), then \(h=1\).
+No double can lie in \(B_D\), since at most four slots would remain
+outside \(E\) where six are needed. Each of the three values must
+therefore be a sum of two nonzero inside wires. A triangle on these
+wires must use the extra word and two of the three independent targets.
+At most one target pair sums to that word, leaving the third uncovered.
+
+Finally any four doubles are independent by the six-slot cap.
+Two different triples from these four span spaces meeting in a plane.
+Distinct pure axes meet in at most a line. Choose a nonpure triple.
+The remaining double gives the collision, this time with equal values.
+\end{proof}
+
+The argument for one or two excess occurrences works at \emph{every}
+eligible extension. To apply it after changing coordinates, pull the
+space back to the original tape and carry the collision forward.
+Only a statement about labels has been transported.

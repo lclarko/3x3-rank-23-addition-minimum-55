@@ -1,0 +1,196 @@
+\section{The model and two finite inclusions}\label{model}
+
+We count the additions and subtractions in a fixed straight-line
+program. Thus a sum used only to make other sums costs a gate.
+We allow cancellations and unbounded intermediate integers.
+
+\begin{theorem}\label{thm:min}
+For multiplication of arbitrary \(3\times3\) integer matrices \(A,B\)
+in ordinary coordinates the minimum number of additions and
+subtractions is \(55\) in the following straight-line model.
+Two fixed linear programs start separately from the entries of
+\(A\) and of \(B\). Each of
+exactly 23 ordered product positions multiplies one read from each
+program. A fixed linear decoder starts from these products alone
+and returns the nine ordinary entries of \(AB\) by nine reads.
+
+In all three linear programs a gate appends \(\epsilon x+\eta y\)
+for earlier wires \(x,y\), possibly equal, with
+\(\epsilon,\eta\in\{1,-1\}\). Each gate costs one, including gates
+used for basis conversions. A read takes one available wire with
+either sign. Reads, copies and reuse are free. The bilinear products
+do not enter the count.
+\end{theorem}
+
+The same minimum holds with \emph{at most} 23 product positions.
+Duplicate an existing product in every unused position and let the
+decoder ignore the copies. This costs no linear gates. The number of
+positions in the program is distinct from the number \(n\) that
+remain live modulo two. No minimality of the product count is assumed.
+
+The upper bound is known~\cite{ki,side}. For definiteness \app{cert}
+prints the program used here, in the orientation of~\cite{clark}.
+It costs \(14+13+28\). Its summands can be obtained from the CN122
+presentation of~\cite{ki} by sending the three inner indices \(0,1,2\)
+to \(2,0,1\), then reflecting as in~\eqref{eq:actions}, reordering
+terms and compensating signs within terms. This comparison of summands
+does not identify gate sequences. The cited orientation costs
+\(13+14+28\).
+
+\subsection{Three lists in a common frame}
+Use the entrywise pairing \(\ip X Y=\sum_{ij}X_{ij}Y_{ij}\).
+Write a formula of length \(n\) as
+\begin{equation}\label{eq:identity}
+            AB=\sum_{i=1}^n\ip{U_i}A\ip{V_i}B\,W_i .
+\end{equation}
+The matrix \(W_i\) is the \emph{direct} output coefficient of product
+\(i\). The column of the decoder matrix at position \(i\) is \(W_i\)
+flattened in row order. In \(\tr(ABC)\) the three labels in order are
+\(U_i,V_i,W_i^\top\), since \(\tr(W_iC)=\ip{W_i^\top}C\).
+A cyclic change of trace roles and a reflection act in direct order by
+\begin{equation}\label{eq:actions}
+ (U,V,W)\mapsto(V,W^\top,U^\top),\qquad
+ (U,V,W)\mapsto(V^\top,U^\top,W^\top).
+\end{equation}
+The latter follows by transposing \(AB\). This convention lets us put
+any leg at the output without confusing its two indices.
+
+From now on, except for the integer program and its reduction, work
+over \(\F\) and put \(\M=\F^{3\times3}\). A slot is \emph{live} if all
+three of its labels are nonzero. An identity is \emph{active} if all
+slots are live. For a leg \(L\) write \(\cost(L)\) for its price from
+the nine coordinate units. Concretely, a wire is its coefficient
+matrix. A tape is a sequence of XOR gates taking two earlier wires.
+It covers \(L\) if every distinct label occurs among its wires, including
+inputs. The \emph{demand} is the number of distinct targets other
+than the nine units. It bounds \(\cost(L)\) from below. A tape may
+also need intermediate sums. Demand and price ignore multiplicity,
+whereas \eqref{eq:identity} counts every occurrence. Neither quantity
+counts the gates actually paid by the integer program.
+
+A \emph{common frame} is one choice of coordinates for each of the
+row, inner and column indices of the product, shared wherever that
+index occurs. In particular the columns of \(U\) and rows of \(V\)
+use the same inner coordinates. For geometric arguments we may use
+invertible \(L,J,R\) of order three. On the labels they act by
+\begin{equation}\label{eq:gl}
+ (U,V,W)\mapsto(L^{-\top}UJ,\ J^{-1}VR^{-\top},\ LWR).
+\end{equation}
+Substitute \(L^{-1}AJ^\top,J^{-\top}BR^{-1}\) and multiply the answer
+by \(L,R\). This proves the formula and shows the changes are reversible.
+A dense change may alter a price.
+
+Write \(X\sim Y\) for \emph{ordinary equivalence of single legs} if the
+multisets agree after row and column permutations and possibly transposition.
+These operations just rename the input wires. A permutation of the slots
+is immaterial here. To act on an entire identity we must permute slots
+together, and the three index permutations in~\eqref{eq:gl} must agree
+across legs. We also allow~\eqref{eq:actions}. In particular, independently
+making two legs cheap by dense changes does not exhibit a cheap pair.
+
+\subsection{Reading the decoder backwards}
+
+\begin{lemma}\label{lem:reverse}
+If the paid stage costs are \(a,b,c\), there is an active binary
+identity of length \(n\le23\) in one common frame with prices \(u,v,w\)
+satisfying
+\[
+             u\le a,\qquad v\le b,\qquad w\le c-(n-9).
+\]
+\end{lemma}
+\begin{proof}
+Evaluate on pairs of input units to obtain the integer coefficient
+identities in~\eqref{eq:identity}. Reduce every gate, tap and coefficient
+modulo two. Signs disappear. Equal inputs can give zero, which may
+be propagated by copying or deleting. Delete slots with a zero input
+form and slots whose decoder column is zero. Equivalently, treat the
+decoder inputs as independent variables and set just the deleted
+variables to zero. The other columns are unchanged. The surviving input
+requests still have their original tapes, possibly shortened.
+
+Simplify zero wires and prune gates unused by the nine outputs. None
+of the outputs can vanish identically and each surviving variable has
+a nonzero column. With \(g\le c\) remaining binary gates, every one of
+the \(n+g\) vertices has at least one use. Count both incoming edges
+of a gate, even if their sources agree, and count every output tap.
+There are \(2g+9\) uses.
+
+Put an independent variable at each output tap. In reverse order,
+sum the contributions arriving at a vertex and send the sum to each
+of its two parents, if any. Induction gives the coefficient of that
+vertex in the weighted sum of outputs, since each path contributes
+once. At the original inputs these are precisely the forms \(W_i\)
+on nine variables. At a vertex used \(d\) times the sum takes \(d-1\)
+gates, so the reverse tape has length
+\[
+                   (2g+9)-(n+g)=g+9-n.
+\]
+Repeated taps and paths that cancel have already been counted.
+\end{proof}
+
+For example, let \(t=p+q\) and read \(t+r,t\). Give the reads weights
+\(x,y\). The reverse calculation gives \(x\) at \(r\) and \(x+y\) at
+both \(p,q\). Two original gates become one, with three inputs and two
+reads. The saving is determined by the ends of the network.
+
+\step{Remark on fixed multipliers.}
+The lower bound still holds if a read may multiply one wire by any
+fixed integer for free and a paid gate may form \(cx+dy\) with any
+fixed integers \(c,d\). Modulo two each coefficient keeps its wire
+or suppresses it, so each gate still gives at most one XOR. Combining
+two wires still costs a gate. The signed program attains 55 under
+this convention too.
+
+\subsection{The two statements to be proved}
+
+Call a leg \emph{short} if it costs at most thirteen XORs.
+Let \(\Sset\) and \(\Lset\) consist of the ordinary images of the short
+and long rows, respectively, in \app{cert}. These are sets of
+\emph{multisets}. Long rows need only cover the outputs of the matching
+calculation. No assertion of optimality for a long row is needed.
+Let \(\mathcal A_n(U,V,W)\) mean that~\eqref{eq:identity} holds over
+\(\F\) with all \(n\) slots live. The two inclusions are
+\begin{align}
+ \mathcal A_{23}(U,V,W),\quad \cost(U)\le13
+    &\ \Longrightarrow\ U\in\Sset, \tag{S}\label{eq:S}\\
+ \mathcal A_{23}(U,V,W),\quad U,V\in\Sset
+    &\ \Longrightarrow\ W\in\Lset. \tag{M}\label{eq:M}
+\end{align}
+All three lists are arbitrary. Equivalently in \eqref{eq:S}, for each
+\(U\) admitting some live partners, \emph{every} tape of length at most
+thirteen covering its targets certifies membership. There is no budget
+on either partner. The conclusion in \eqref{eq:M} specifies which rows
+contain the answer up to ordinary equivalence. Merely finding a price
+inequality would not establish this inclusion.
+
+Here are the small checks on the rows that we shall use. Each short row
+has at most 21 different labels, no multiplicity above two and price at
+least thirteen. Every long row has sixteen distinct nonunit
+labels. We give the lower tests in \sect{price} and the exact matching
+calculation in \sect{match}. We also need the all-length bound of 22
+products from \sect{bounds}.
+
+\step{Proof of Theorem~\ref{thm:min} given these assertions.}
+At \(n=23\) every leg costs at least thirteen by \eqref{eq:S},
+rotation and the short-row bounds. A sum of at most forty forces two prices equal to thirteen.
+Place these legs first by cyclic rotation, using the appropriate
+transposes. This leaves at most \(40-13-13=14\) gates for the
+third. By \eqref{eq:M} it needs sixteen different nonunit values,
+hence at least sixteen gates. This rules out a sum of forty or less.
+The bound \(13+13+16=42\) applies to a pair of short legs. The
+general lower bound on the sum is \(41\), and Lemma~\ref{lem:reverse} gives \(41+14=55\).
+
+Suppose instead that \(n=22\) and some leg is short. At a position of
+this leg split a nonzero companion \(v\) as \(z+(z+v)\), where
+\(z\notin\{0,v\}\), copying the other two factors. This gives an active
+23-term identity with the same tape on the chosen leg. If the old
+labels were all different, the new leg has 22 different labels.
+Otherwise split at a repeated label to give at least three copies.
+Both outcomes contradict \eqref{eq:S}. Thus each of the three prices
+is at least fourteen and the cost is at least \(3\cdot14+13=55\).
+The length bound excludes \(n<22\). The upper program gives equality.
+\hfill\proofmark
+
+We now prove the assertions in the order needed. In particular the
+construction of \(\Sset\) will never appeal to the price just inferred
+at length 22.

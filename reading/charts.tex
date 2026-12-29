@@ -1,0 +1,223 @@
+\section{From eleven products to the fourteen-term charts}\label{charts}
+
+Here we need completeness of a smaller multiplication census. A cheap
+circuit is never required for the smaller product. The object passed
+on is a linear space containing all its elementary points. Choosing
+one convenient basis in each such space would lose information.
+
+\subsection{The square}\label{square}
+Retain two rows and two columns of the output with inner dimension
+three. Use four output bits in row order and six bits for each input,
+the first by rows and the second by columns. The bound eleven is
+the one at the cross of type 87. Enumerate nondecreasing lists of
+eleven nonzero four-bit labels. There are
+\(\binom{25}{11}=4{,}457{,}400\). For each of the fifteen nonzero
+two-by-two probes \(Y\), require at least \(3\rank Y\) hits.
+There are 20,757 passing lists. Replace each by the least sorted
+image under the two outer \(\GL(2,2)\)'s and transpose, leaving 349.
+The corresponding input changes are dual, exchanging the two inputs
+on reflection.
+
+Solve the fifteen scalar equations by Lemma~\ref{lem:rank}, here
+with six-by-six residuals. A zero residual with remaining hits is
+impossible since the eleven input dyads are independent. For each
+unfilled label intersect the allowed dyads over all hitting probes.
+Choose a label with the fewest choices, breaking ties by label.
+At the first step only, take one pair per common inner orbit, using
+the least code \(64u+v\). This is legitimate before any dyad has been
+selected. All initial domains are invariant. Thereafter increase
+the pair code at equal labels, excluding the first anchored position
+from this ordering. Unordered equal occurrences may always be sorted
+after anchoring, and equal dyads would contradict minimality.
+
+The recursion visits 23,691 nodes and has 4,806 successful leaves on
+twelve output lists. Sort equal-label groups and minimize over all
+168 inner changes. This yields 504 formulas. Re-evaluating them on
+all \(6^2\) pairs of input units gives the required four-bit outputs.
+We need a cover, so further identification of these formulas would
+serve no purpose.
+
+\subsection{Lifting the square by one cell}
+
+Denote the top two rows of \(A\) by \(T\), the last row by \(r^\top\),
+and the columns of \(B\) by \(X,Y,Z\). Retain the five entries
+\[
+                 R=(00,01,10,11,12).
+\]
+Write \(E=E_{12}\) for the extra unit and \(P=E_{02}\) for the
+missing unit, respectively words 32 and 4 in the full matrix. The removed space, the bottom row and \(P\), is type
+248. The quotient bound is fourteen.
+
+In a fourteen-term expression, the pairs \(R_i\otimes u_i\) of
+outputs and six-bit first factors are independent. Their span \(L\)
+contains the nine target slices for the entries of \(B\).
+On projection to the square it has dimension at least eleven,
+since independent elementary columns spanning the image suffice
+for the square. The kernel contains the three slices
+\(E\otimes(\text{row-1 unit})\) for \(Z\). Thus the dimensions are
+eleven and three.
+
+Choose eleven actual columns independent after projection. Expanding
+the six required \(X,Y\) slices in them gives opposite factors \(v_i\)
+of a minimum square. These are re-expanded factors. The old fourteen
+second forms need not restrict to them. Restore both orientations of
+the square and every pair of outer changes, since the new cell
+distinguishes a row and an operand. There are \(504\cdot2\cdot6^2
+=36{,}288\) starts. Inner changes extend to the new cell and need
+not be undone here.
+
+For a square pair \(w_i\otimes u_i\) the lift is
+\((w_i+\epsilon_i E)\otimes u_i\).
+Modulo the known kernel only the row-0 part \(u_{i,0}\) matters in
+the new cell. Set the bit to zero if this part vanishes.
+The precise condition for the six slices to lift is
+\begin{equation}\label{eq:lift}
+                    \sum_i\epsilon_i\,u_{i,0}\otimes v_i=0 .
+\end{equation}
+In fact these are exactly the unwanted row-0 components of the lifted
+slices. The kernel can correct any remaining row-1 components. Try all
+bit subsets, or split the indices into two halves and join equal
+sums, retaining \emph{all} ways to obtain a sum. Add the three kernel
+vectors, reduce the resulting space and test the nine slices for
+membership. There are 103,200 acceptable lifts and 10,008 distinct
+spaces. An alternative run allowing the redundant bits gives 844,416
+lifts before setting those bits to zero.
+
+\subsection{A cover by explicit spaces}
+In each space take the complete set of points \(w\otimes u\) by trying
+\(1\le w<32,\ 1\le u<64\) and testing membership by elimination.
+These sets span their spaces. Encode the points by \(64w+u\).
+The following group acts on the sets.
+\begin{enumerate}
+\item Apply the same inner invertible change to the two three-bit
+rows of the first form.
+\item Multiply outputs on the right by any invertible matrix whose
+last row is \((0,0,1)\). This acts on row 1 in full and on the
+retained part of row 0 by the upper left block. It fixes the missing
+point \(P\).
+\item Add row 1 of the output to row 0, adding row 0 of the first form
+to row 1 by duality. Recompute the missing bit when it is next needed.
+\end{enumerate}
+Each is induced by \eqref{eq:gl}, preserving the removed space and
+the target slice space. There are \(168\cdot24\cdot2=8{,}064\)
+actions. Repeatedly select the lexicographically least remaining
+sorted point set and remove every one of its images from the required
+sets. Some images need not have been starts. Record the action for
+every removal and check its inverse on the entire point set. This
+gives 58 charts covering all 10,008 spaces, the smallest part
+containing 24. The normalization fixes neither an elementary basis
+nor an exterior slot.
+
+Take all independent fourteen-subsets of each point set by including
+or excluding successive points. Reject dependence, insufficient
+remaining size or failure of the selected points together with the
+entire remaining suffix to span dimension fourteen. Expand each of
+the nine slices in every completed basis. This determines its
+fourteen second forms uniquely. The number of bases is 1,865,292.
+A second traversal starts at a root basis per chart. The parent of
+another basis inserts the first missing root point and removes the
+least nonroot member of its expansion. Such a member exists by root
+independence. The number of missing root points decreases. Trying
+all reverse exchanges that pass this parent test therefore visits
+every basis exactly once.
+
+\subsection{Which bases admit a correction of rank at most two?}\label{seed}
+Only the pure-plane and pure-axis branches use this restriction.
+Write \(F_c(z)\) for the form \(z^\top Bc\), so \(F_4(z)=z^\top Z\)
+in three-bit notation. For each basis and mask \(m\) put
+\[
+              G=T_0 Z+\sum_i m_i u_i(T)V_i(B),
+\]
+where \(T_0\) is the first row. We use the same letter for its
+six-by-nine matrix. A \emph{seed} is this basis and this mask with
+\(\rank G\le2\). The following cheap necessary tests precede the
+full rank test. The witness \(z\ne0\) may be different in each test.
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Condition for some three-bit \(z\ne0\) & Bases left\\
+\midrule
+\(z\in\Span\{V_{i,Z}:u_{i,0}(z)=1\}\) & 50,930\\
+\((z,0)\in\Span\{u_i:V_{i,Z}(z)=1\}\) & 44,056\\
+\(F_4(z)\in\Span\{V_i:u_{i,0}(z)=1\}\) & 33,847\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \(V_{i,Z}\) means the coefficient on \(Z\). Use a left kernel
+on row 0 restricted to \(Z\), a right kernel on \(Z\) against both
+rows, and a left kernel on row 0 against all of \(B\), respectively.
+In each case dimension three exceeds the assumed rank. The middle
+test is exactly solvability for a mask killing some last-column input.
+
+Try all \(2^{14}\) masks on the remaining bases, updating one dyad at a
+time with mask \(j\mathbin{\mathrm{xor}}\lfloor j/2\rfloor\),
+\(0\le j<2^{14}\). Of 554,549,248 masks, exactly 87,222 on 29,876
+different bases pass. Of these seeds 87,207 have rank two and fifteen
+have rank one. Rank zero would supply \(P\) as well and multiply the
+full two-row rectangle in fourteen products, contrary to the bound
+fifteen. The alternative traversal enumerates all affine masks killing
+a nonzero \(Z\) input on the 44,056 bases, deduplicates them per
+basis and checks their full ranks. It recovers the same seeds. A
+right kernel on a restriction alone is a much weaker requirement.
+
+\subsection{Independent check by adjoining paired directions}\label{second}
+We describe a different computation for the square and the deletion
+step of \sect{deletion}. For each proposed output list form the target
+slice space \(T'\) on output paired with the first input. For the
+square its ambient dimension is 24 and its dimension is six. At the
+deletion problem these numbers are 30 and nine. The required paired
+columns are independent and span a space containing \(T'\). In both
+cases the missing dimension modulo \(T'\) is five.
+
+For the square, the four rows of a general slice are
+\((z,0),(y,0),(0,z),(0,y)\), with three-vectors \(z,y\).
+After removing the row and identifying the two cells of direction
+80 at the deletion step, order the five rows as
+\((z,0),(y,z),(h,0),(0,y),(0,h)\).
+Reduce all nonzero elementary points by this slice space, indexing
+the full points by their quotient images.
+
+Choose a rank-one probe \(\alpha\beta^\top\) with fewest hits,
+annihilating the removed direction when present. The lists give
+\(3\le m\le5\) hits for the square and \(3\le m\le4\) for deletion.
+The hit spans on the inputs contain the corresponding pure
+three-spaces. Their dimensions sum to at most \(m+3\), by the rank
+inequality for the composition through the \(m\) slots. For the square
+try both orientations so that the first span has dimension at most
+\(\lfloor(m+3)/2\rfloor\). At deletion keep the prescribed orientation,
+with first dimension at most \(m\).
+
+Write the first forms on hits as
+\(\alpha\otimes a_i+\alpha'\otimes b_i\) for a complementary row
+direction \(\alpha'\). The \(a_i\) span three dimensions. For the square break minimum-hit ties lexicographically on
+\((\alpha,\beta)\), taking nonzero binary vectors in increasing mask
+order. Try every triple of hit indices as independent, setting
+their \(a_i\) to the ordered units and trying all other values.
+For deletion choose the least minimizing six-bit probe. At four
+hits try each nonempty relation support, normalize the three
+indices other than its last member, and recover that member from
+the relation. At three hits normalize all three.
+The \(b_i\)'s vanish unless a fourth dimension is allowed. In that
+case try one common nonzero direction on every subset, including the
+empty subset. For four hits at deletion, the \(a_i\) have a single
+relation. If the \(b_i\)'s are present, their subset must meet its
+support oddly. Otherwise the span is a three-dimensional graph that
+fails to contain the pure row. In the deletion computation alone, check every other probe.
+Each unassigned hit can augment the assigned first span by at most
+one dimension, so reject an unattainable target image.
+
+Drop dependent paired columns. For each assignment the computation
+checks that their image modulo \(T'\) has dimension at least three,
+stopping on any violation. Thus at most two further independent
+directions are needed. From all nonhit positions and all nonzero
+first forms, collect the distinct quotient images. Try all subsets
+of these images that extend the hit span independently to dimension
+five. For each resulting five-space take all
+elementary preimages, including those over zero, and enumerate
+independent bases with the prescribed labels. Expand the target slices
+to recover opposite forms. This overcounts harmlessly because the
+initial hit choices need no longer be imposed. For the square this
+gives the same 504 normalized formulas after 251,458 hit assignments
+and 27,215,720 space tests with repetitions. The corresponding check
+at 249 uses the 1,575 literal questions described in \sect{deletion}.

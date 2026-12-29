@@ -1,0 +1,120 @@
+\section{Six positions on a pure axis}\label{axis}
+
+It remains to treat type 410. Normalize \(H\) to the bottom row.
+For an exterior collision, \sect{deletion} and the choice following it
+allow a four-space \(D\) of type 248. Move the added rank-one direction
+on the top rows to \(P=E_{02}\). There are exactly eight slots in \(D\).
+The two in \(D\setminus H\) will be called the \(P\) pair. Their
+input factors are independent on both sides by \eqref{eq:replace}
+at the axis. The other fifteen exterior slots have nonzero five-bit
+labels \(R_i\).
+
+\subsection{One deleted column}
+The fifteen pairs \(R_i\otimes V_i\) have rank at least fourteen.
+The bottom first-input coordinates give relations, at least one
+nonzero since eight terms alone cannot produce the bottom product
+of flattening rank nine. There is exactly one independent relation,
+with coefficient vector \(t\). The fifteen bottom coefficients of
+\(U_i\) therefore have the form \(t_i\alpha\), with \(\alpha\ne0\).
+Choose a member \(*\) on the support of \(t\), and put
+\(\sigma=U_*(A)=x(T)+\alpha^\top r\).
+
+Write \(m_i\) for the \(P\) bits of the fifteen. Comparing bottom
+coefficients in the \(P\) output, which ignores the bottom input,
+shows that the bottom parts of the \(P\) pair are also multiples
+\(s_j\alpha\). Indeed their independent second factors force
+vanishing on \(\alpha^\perp\). Moreover
+\begin{equation}\label{eq:P}
+        \sum_{i=1}^{15} t_i m_i V_i=\sum_{j\text{ in the }P\text{ pair}}s_j V_j .
+\end{equation}
+On \(\sigma=0\) the fourteen remaining columns give a minimum
+five-output formula. In the seven independent variables \(T,\sigma\)
+their first forms have coefficients \((u_i,t_i)\), and the omitted
+form has coefficients \((0,1)\). On these variables the \(P\)-pair
+matrix has rank two since all its first forms factor through these
+coordinates and are independent. Its first six rows form a seed
+matrix \(G\). Use all seeds, including those of rank one.
+
+\subsection{Which second forms can contribute?}
+Take \(T=0\), \(r\in\alpha^\perp\). All seventeen exterior forms
+vanish. The \(B\) flattening of the bottom product on this plane
+has rank six, so the six second forms inside \(H\) are independent
+and span exactly the forms vanishing on \(B=\alpha s^\top\)
+for arbitrary \(s\).
+
+Use these \(B\)'s and choose \(r_0\) with \(\alpha^\top r_0=1\).
+One cannot always take \(r_0=\alpha\) over the binary field.
+At \(T=0,\ r=r_0\) the bottom product is \(s^\top\). Consequently
+the exterior forms with a nonzero \(\sigma\) coefficient must span
+three dimensions after evaluation at \(B=\alpha s^\top\).
+By \eqref{eq:P} the \(P\) pair adds at most one dimension to the
+forms on the support of \(t\). This is immediate if it contributes
+at most one position, and follows by taking their sum if both
+contribute. Also \(V_*\) belongs to the span of the other support
+forms, by contracting the relation with a functional detecting
+\(R_*\). Thus even before restoring the \(P\) pair the support among
+the fourteen must give at least two dimensions.
+
+For each seed try every nonzero elementary subset sum of the fourteen
+pairs \(R_i\otimes V_i\), giving the deleted label, \(V_*\) and the
+relation. Try every \(\alpha\ne0\) passing the two-dimensional test.
+For both deleted \(P\) bits append the left side of \eqref{eq:P} to
+\(G\), require rank two and try all three unordered bases of its
+row space. This restores the \(P\) pair. Test the three-dimensional
+requirement on the seventeen positions, retaining every passing
+\(\alpha\). There are 1,565,514 elementary extra choices, 203,401
+passing the first test for some \(\alpha\), 89,270 rank-two choices
+with the deleted bit and 3,643 restored choices passing the second
+test for some \(\alpha\).
+
+\subsection{The bottom selectors}\label{axisselect}
+Take a selector \(f\) on the bottom row either killing the four-slot
+plane or isolating one of three doubles. It sees two inside positions.
+Let \(p_i\) be the restored first forms on \(T,\sigma\). For a
+seventeen-bit exterior mask \(h\) write
+\[
+                 M_h=\sum_i h_i p_i\otimes V_i .
+\]
+On bottom-only inputs the residual is \(F_f(r)\) plus the last row
+of \(M_h\) multiplied by \(\alpha^\top r\). To have rank at most
+two it must drop from rank three to two. Thus the last row is
+\(F_f(y)\) with \(\alpha^\top y=1\), by Lemma~\ref{lem:rank}.
+Indeed the bottom map is now \(r\mapsto F_f(Qr)\), where
+\[
+ Q=I+y\alpha^\top,\qquad Qy=0,\qquad \alpha^\top Q=0,\qquad
+ Qr=r\quad(r\in\alpha^\perp).
+\]
+The last two identities give \(\im Q=\alpha^\perp\).
+Since \(F_f\) is injective for \(f\ne0\), the bottom image
+\(F_f(\alpha^\perp)\) already has dimension two. Every upper
+residual row must belong to this same plane. If row \(j\) of \(M_h\), \(j<6\), is \(F_f(q_j)\),
+the condition is
+\[
+       \alpha^\top(q_j+x_j y)=0,\qquad x_j=\alpha^\top q_j .
+\]
+In particular all seven rows must lie in the \(F_f\) space. At each fixed inner index project the three coefficients on
+\(X,Y,Z\) modulo \(\langle f\rangle\). These are a row of \(V_i\),
+or a column of the packed \(V_i^\top\) of \app{arms}. Take the
+entire kernel of the resulting linear equations in \(h\). The equations then fix \(x\). Conversely these tests give
+exactly the required residual rank. The zero mask cannot have the
+required last row.
+
+For a plane retain the seventeen labels with their new \(h\) bit
+and two copies of the remaining direction modulo the plane. Move
+the plane to its standard position as in \sect{pure}, using \(f\)
+in place of \(c\). Normalize under the plane stabilizer. The 409
+distinct lists enter the union, including all patterns and with the
+one-double second test enabled. One selector suffices here.
+
+For three doubles take all independent triples of successful \(f\)'s
+using the same seventeen positions and the same \(x,\alpha\).
+Their dual basis gives the three doubled labels. The exterior words
+are determined by their three evaluations. There are 127,012
+individual choices and 39,376 joins. Of these, 18,264 have exactly
+three doubles, giving 6,476 distinct literal marked lists. Price all
+of them on all grids. None reaches thirteen. Further repetitions
+are already covered by the nonpure case of Lemma~\ref{lem:entry}.
+A second enumeration restores each deleted column before the
+three-dimensional test, omits the preliminary two-dimensional test
+and tries all \(2^{17}\) masks per selector on the retained frames.
+The two sets of 409 and 6,476 lists agree.

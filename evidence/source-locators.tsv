@@ -1,0 +1,168 @@
+pdf_page	index	dimension	lower	theorem	theorem_start_line	conjunct_1_based	take	FullTable_03_Theorems_line	FullTable_02_Wang_line	basis_masks
+49	1	8	3	FullTable.row_8_exact	23	1	right (lower half of TableExactly)	24	17	1,2,4,8,16,32,64,128
+49	2	8	6	FullTable.row_8_exact	23	2	right (lower half of TableExactly)	25	18	1,2,4,8,16,64,160,256
+49	3	8	9	FullTable.row_8_exact	23	3	right (lower half of TableExactly)	26	19	1,2,8,20,32,68,128,256
+49	4	7	6	FullTable.row_7_exact	30	1	right (lower half of TableExactly)	31	21	1,2,4,8,16,32,64
+49	5	7	9	FullTable.row_7_exact	30	2	right (lower half of TableExactly)	32	22	1,2,4,8,16,64,160
+49	7	7	9	FullTable.row_7_exact	30	4	right (lower half of TableExactly)	34	24	1,2,4,8,16,96,256
+49	10	7	12	FullTable.row_7_exact	30	7	right (lower half of TableExactly)	37	27	1,2,8,16,68,160,256
+49	11	7	12	FullTable.row_7_exact	30	8	right (lower half of TableExactly)	38	28	1,2,8,20,32,68,128
+49	14	7	12	FullTable.row_7_exact	30	11	right (lower half of TableExactly)	41	31	1,2,8,20,96,128,256
+49	18	6	9	FullTable.row_6_exact	50	1	right (lower half of TableExactly)	51	36	1,2,4,8,16,32
+49	20	6	12	FullTable.row_6_exact	50	3	right (lower half of TableExactly)	53	38	1,2,4,8,16,96
+49	23	6	12	FullTable.row_6_exact	50	6	right (lower half of TableExactly)	56	41	1,2,4,8,80,128
+49	24	6	12	FullTable.row_6_exact	50	7	right (lower half of TableExactly)	57	42	1,2,4,8,80,160
+49	25	6	12	FullTable.row_6_exact	50	8	right (lower half of TableExactly)	58	43	1,2,4,8,80,256
+49	27	6	12	FullTable.row_6_exact	50	10	right (lower half of TableExactly)	60	45	1,2,4,8,160,304
+49	28	6	13	FullTable.row_6_exact	50	11	right (lower half of TableExactly)	61	46	1,2,4,80,160,280
+49	29	6	15	FullTable.row_6_exact	50	12	right (lower half of TableExactly)	62	47	1,2,8,16,68,160
+49	31	6	15	FullTable.row_6_exact	50	14	right (lower half of TableExactly)	64	49	1,2,8,20,32,68
+49	33	6	15	FullTable.row_6_exact	50	16	right (lower half of TableExactly)	66	51	1,2,8,20,68,160
+49	35	6	15	FullTable.row_6_exact	50	18	right (lower half of TableExactly)	68	53	1,2,8,20,96,128
+49	36	6	14	FullTable.row_6_exact	50	19	right (lower half of TableExactly)	69	54	1,2,8,20,96,256
+49	40	6	12	FullTable.row_6_exact	50	23	right (lower half of TableExactly)	73	58	1,2,8,32,84,128
+49	41	6	12	FullTable.row_6_exact	50	24	right (lower half of TableExactly)	74	59	1,2,8,32,84,384
+49	45	6	15	FullTable.row_6_exact	50	28	right (lower half of TableExactly)	78	63	1,2,8,68,160,256
+49	47	6	15	FullTable.row_6_exact	50	30	right (lower half of TableExactly)	80	65	1,2,8,68,160,304
+49	50	6	14	FullTable.row_6_exact	50	33	right (lower half of TableExactly)	83	68	1,2,8,96,132,272
+49	57	6	15	FullTable.row_6_exact	50	40	right (lower half of TableExactly)	90	75	1,2,12,96,132,272
+49	62	6	14	FullTable.row_6_exact	50	45	right (lower half of TableExactly)	95	80	1,2,32,80,156,272
+49	63	6	15	FullTable.row_6_exact	50	46	right (lower half of TableExactly)	96	81	1,10,16,68,160,256
+49	64	6	16	FullTable.row_6_exact	50	47	right (lower half of TableExactly)	97	82	1,10,16,68,160,258
+49	68	6	15	FullTable.row_6_exact	50	51	right (lower half of TableExactly)	101	86	1,10,16,68,164,288
+49	70	6	14	FullTable.row_6_exact	50	53	right (lower half of TableExactly)	103	88	1,10,16,96,164,258
+49	79	6	15	FullTable.row_6_exact	50	62	right (lower half of TableExactly)	112	97	1,10,20,96,160,258
+49	82	6	15	FullTable.row_6_exact	50	65	right (lower half of TableExactly)	115	100	1,10,20,96,160,292
+49	83	6	15	FullTable.row_6_exact	50	66	right (lower half of TableExactly)	116	101	1,10,32,68,144,274
+49	84	6	15	FullTable.row_6_exact	50	67	right (lower half of TableExactly)	117	102	1,10,32,84,128,258
+49	85	6	18	FullTable.row_6_exact	50	68	right (lower half of TableExactly)	118	103	10,20,35,68,131,262
+49	88	5	14	FullTable.row_5_exact	122	3	right (lower half of TableExactly)	125	107	1,2,4,8,80
+49	91	5	14	FullTable.row_5_exact	122	6	right (lower half of TableExactly)	128	110	1,2,4,80,152
+49	92	5	14	FullTable.row_5_exact	122	7	right (lower half of TableExactly)	129	111	1,2,4,80,160
+49	96	5	17	FullTable.row_5_exact	122	11	right (lower half of TableExactly)	133	115	1,2,8,20,68
+49	97	5	17	FullTable.row_5_exact	122	12	right (lower half of TableExactly)	134	116	1,2,8,20,96
+49	100	5	15	FullTable.row_5_exact	122	15	right (lower half of TableExactly)	137	119	1,2,8,20,256
+49	101	5	15	FullTable.row_5_exact	122	16	right (lower half of TableExactly)	138	120	1,2,8,32,84
+49	109	5	15	FullTable.row_5_exact	122	24	right (lower half of TableExactly)	146	128	1,2,8,84,256
+49	111	5	15	FullTable.row_5_exact	122	26	right (lower half of TableExactly)	148	130	1,2,8,96,256
+49	113	5	15	FullTable.row_5_exact	122	28	right (lower half of TableExactly)	150	132	1,2,8,96,384
+49	117	5	15	FullTable.row_5_exact	122	32	right (lower half of TableExactly)	154	136	1,2,12,32,80
+49	122	5	17	FullTable.row_5_exact	122	37	right (lower half of TableExactly)	159	141	1,2,12,80,148
+49	123	5	17	FullTable.row_5_exact	122	38	right (lower half of TableExactly)	160	142	1,2,12,80,160
+49	125	5	17	FullTable.row_5_exact	122	40	right (lower half of TableExactly)	162	144	1,2,12,96,132
+49	126	5	15	FullTable.row_5_exact	122	41	right (lower half of TableExactly)	163	145	1,2,12,96,256
+49	127	5	17	FullTable.row_5_exact	122	42	right (lower half of TableExactly)	164	146	1,2,12,96,272
+49	132	5	17	FullTable.row_5_exact	122	47	right (lower half of TableExactly)	169	151	1,2,12,160,304
+49	133	5	15	FullTable.row_5_exact	122	48	right (lower half of TableExactly)	170	152	1,2,32,80,152
+49	137	5	15	FullTable.row_5_exact	122	52	right (lower half of TableExactly)	174	156	1,2,32,80,272
+49	142	5	15	FullTable.row_5_exact	122	57	right (lower half of TableExactly)	179	161	1,2,32,84,272
+49	145	5	16	FullTable.row_5_exact	122	60	right (lower half of TableExactly)	182	164	1,2,80,160,280
+49	146	5	17	FullTable.row_5_exact	122	61	right (lower half of TableExactly)	183	165	1,2,84,160,280
+49	152	5	16	FullTable.row_5_exact	122	66	right (lower half of TableExactly)	188	171	1,10,16,96,164
+49	159	5	17	FullTable.row_5_bounds	264	2	left (TableAtLeast)	266	178	1,10,20,68,160
+49	160	5	17	FullTable.row_5_exact	122	73	right (lower half of TableExactly)	195	179	1,10,20,68,258
+49	161	5	17	FullTable.row_5_exact	122	74	right (lower half of TableExactly)	196	180	1,10,20,68,288
+49	162	5	17	FullTable.row_5_exact	122	75	right (lower half of TableExactly)	197	181	1,10,20,96,128
+49	164	5	17	FullTable.row_5_exact	122	77	right (lower half of TableExactly)	199	183	1,10,20,96,256
+50	166	5	17	FullTable.row_5_exact	122	79	right (lower half of TableExactly)	201	185	1,10,20,96,290
+50	173	5	17	FullTable.row_5_exact	122	86	right (lower half of TableExactly)	208	192	1,10,20,160,258
+50	175	5	17	FullTable.row_5_exact	122	88	right (lower half of TableExactly)	210	194	1,10,20,160,262
+50	178	5	17	FullTable.row_5_exact	122	91	right (lower half of TableExactly)	213	197	1,10,32,68,272
+50	180	5	16	FullTable.row_5_exact	122	93	right (lower half of TableExactly)	215	199	1,10,32,84,144
+50	181	5	17	FullTable.row_5_exact	122	94	right (lower half of TableExactly)	216	200	1,10,32,84,258
+50	182	5	16	FullTable.row_5_exact	122	95	right (lower half of TableExactly)	217	201	1,10,32,84,272
+50	184	5	17	FullTable.row_5_exact	122	97	right (lower half of TableExactly)	219	203	1,10,32,84,386
+50	185	5	16	FullTable.row_5_bounds	264	3	left (TableAtLeast)	267	204	1,10,32,84,400
+50	188	5	16	FullTable.row_5_exact	122	100	right (lower half of TableExactly)	222	207	1,10,32,128,274
+50	194	5	17	FullTable.row_5_exact	122	106	right (lower half of TableExactly)	228	213	1,10,32,132,262
+50	195	5	16	FullTable.row_5_exact	122	107	right (lower half of TableExactly)	229	214	1,10,32,132,274
+50	196	5	17	FullTable.row_5_exact	122	108	right (lower half of TableExactly)	230	215	1,10,32,132,278
+50	201	5	16	FullTable.row_5_exact	122	113	right (lower half of TableExactly)	235	220	1,10,32,132,340
+50	206	5	16	FullTable.row_5_bounds	264	8	left (TableAtLeast)	272	225	1,10,84,160,256
+50	207	5	17	FullTable.row_5_bounds	264	9	left (TableAtLeast)	273	226	1,10,84,160,258
+50	208	5	17	FullTable.row_5_exact	122	114	right (lower half of TableExactly)	236	227	1,10,84,160,260
+50	209	5	16	FullTable.row_5_exact	122	115	right (lower half of TableExactly)	237	228	1,10,84,160,288
+50	210	5	17	FullTable.row_5_bounds	264	10	left (TableAtLeast)	274	229	1,10,84,160,290
+50	211	5	17	FullTable.row_5_exact	122	116	right (lower half of TableExactly)	238	230	1,10,84,160,292
+50	212	5	17	FullTable.row_5_bounds	264	11	left (TableAtLeast)	275	231	1,10,96,132,274
+50	213	5	17	FullTable.row_5_bounds	264	12	left (TableAtLeast)	276	232	1,10,96,132,276
+50	214	5	17	FullTable.row_5_exact	122	117	right (lower half of TableExactly)	239	233	1,10,96,132,278
+50	216	5	17	FullTable.row_5_exact	122	119	right (lower half of TableExactly)	241	235	1,10,96,132,294
+50	217	5	17	FullTable.row_5_exact	122	120	right (lower half of TableExactly)	242	236	1,10,96,132,308
+50	218	5	17	FullTable.row_5_bounds	264	13	left (TableAtLeast)	277	237	1,10,96,132,310
+50	221	5	16	FullTable.row_5_exact	122	123	right (lower half of TableExactly)	245	240	1,16,36,196,330
+50	225	5	17	FullTable.row_5_exact	122	127	right (lower half of TableExactly)	249	244	1,16,96,140,262
+50	229	5	17	FullTable.row_5_exact	122	131	right (lower half of TableExactly)	253	248	1,16,96,164,266
+50	230	5	17	FullTable.row_5_exact	122	132	right (lower half of TableExactly)	254	249	1,16,96,164,270
+50	232	5	16	FullTable.row_5_bounds	264	14	left (TableAtLeast)	278	251	1,16,98,140,258
+50	235	5	17	FullTable.row_5_exact	122	135	right (lower half of TableExactly)	257	254	1,20,38,136,326
+50	236	5	17	FullTable.row_5_bounds	264	16	left (TableAtLeast)	280	255	1,20,96,136,262
+50	237	5	17	FullTable.row_5_bounds	264	17	left (TableAtLeast)	281	256	1,20,96,136,266
+50	238	5	17	FullTable.row_5_exact	122	136	right (lower half of TableExactly)	258	257	1,20,96,136,294
+50	240	5	17	FullTable.row_5_bounds	264	19	left (TableAtLeast)	283	259	10,19,68,161,261
+50	244	5	17	FullTable.row_5_bounds	264	22	left (TableAtLeast)	286	263	10,20,35,68,133
+50	254	4	17	FullTable.row_4_exact	292	7	right (lower half of TableExactly)	299	274	1,2,8,84
+50	269	4	17	FullTable.row_4_exact	292	21	right (lower half of TableExactly)	313	289	1,2,32,264
+50	280	4	17	FullTable.row_4_exact	292	31	right (lower half of TableExactly)	323	300	1,10,16,96
+50	282	4	17	FullTable.row_4_exact	292	32	right (lower half of TableExactly)	324	302	1,10,16,258
+50	283	4	17	FullTable.row_4_exact	292	33	right (lower half of TableExactly)	325	303	1,10,20,32
+50	285	4	18	FullTable.row_4_exact	292	34	right (lower half of TableExactly)	326	305	1,10,20,96
+50	287	4	18	FullTable.row_4_exact	292	36	right (lower half of TableExactly)	328	307	1,10,20,160
+50	289	4	18	FullTable.row_4_exact	292	37	right (lower half of TableExactly)	329	309	1,10,20,258
+50	290	4	18	FullTable.row_4_exact	292	38	right (lower half of TableExactly)	330	310	1,10,32,68
+50	296	4	17	FullTable.row_4_exact	292	40	right (lower half of TableExactly)	332	316	1,10,32,320
+50	301	4	18	FullTable.row_4_exact	292	42	right (lower half of TableExactly)	334	321	1,10,68,176
+50	306	4	18	FullTable.row_4_exact	292	44	right (lower half of TableExactly)	336	326	1,10,96,132
+50	308	4	17	FullTable.row_4_exact	292	46	right (lower half of TableExactly)	338	328	1,10,96,288
+50	309	4	18	FullTable.row_4_exact	292	47	right (lower half of TableExactly)	339	329	1,10,96,290
+50	310	4	18	FullTable.row_4_exact	292	48	right (lower half of TableExactly)	340	330	1,10,96,304
+50	312	4	18	FullTable.row_4_exact	292	49	right (lower half of TableExactly)	341	332	1,10,96,386
+50	314	4	18	FullTable.row_4_exact	292	50	right (lower half of TableExactly)	342	334	1,10,160,258
+50	316	4	18	FullTable.row_4_exact	292	52	right (lower half of TableExactly)	344	336	1,10,160,262
+50	322	4	18	FullTable.row_4_exact	292	55	right (lower half of TableExactly)	347	342	1,10,160,308
+51	334	4	17	FullTable.row_4_bounds	396	22	left (TableAtLeast)	418	354	1,16,98,140
+51	335	4	17	FullTable.row_4_bounds	396	23	left (TableAtLeast)	419	355	1,16,98,164
+51	352	4	18	FullTable.row_4_exact	292	76	right (lower half of TableExactly)	368	372	1,20,38,136
+51	353	4	18	FullTable.row_4_exact	292	77	right (lower half of TableExactly)	369	373	1,20,38,196
+51	354	4	18	FullTable.row_4_exact	292	78	right (lower half of TableExactly)	370	374	1,20,96,136
+51	357	4	18	FullTable.row_4_exact	292	79	right (lower half of TableExactly)	371	377	1,20,96,298
+51	358	4	18	FullTable.row_4_exact	292	80	right (lower half of TableExactly)	372	378	1,20,96,386
+51	359	4	18	FullTable.row_4_exact	292	81	right (lower half of TableExactly)	373	379	1,20,96,424
+51	362	4	18	FullTable.row_4_exact	292	83	right (lower half of TableExactly)	375	382	1,20,102,296
+51	366	4	18	FullTable.row_4_exact	292	84	right (lower half of TableExactly)	376	386	1,20,160,268
+51	367	4	18	FullTable.row_4_exact	292	85	right (lower half of TableExactly)	377	387	1,20,160,270
+51	368	4	18	FullTable.row_4_exact	292	86	right (lower half of TableExactly)	378	388	1,20,160,322
+51	372	4	18	FullTable.row_4_exact	292	87	right (lower half of TableExactly)	379	392	1,20,224,298
+51	373	4	18	FullTable.row_4_exact	292	88	right (lower half of TableExactly)	380	393	1,20,224,300
+51	376	4	18	FullTable.row_4_exact	292	89	right (lower half of TableExactly)	381	396	10,19,68,160
+51	381	4	18	FullTable.row_4_exact	292	92	right (lower half of TableExactly)	384	401	10,19,68,261
+51	415	3	18	FullTable.row_3_exact	462	6	right (lower half of TableExactly)	468	436	1,2,84
+51	417	3	18	FullTable.row_3_exact	462	8	right (lower half of TableExactly)	470	438	1,10,16
+51	429	3	18	FullTable.row_3_bounds	492	8	left (TableAtLeast)	500	450	1,16,98
+51	430	3	18	FullTable.row_3_exact	462	13	right (lower half of TableExactly)	475	451	1,16,100
+51	431	3	18	FullTable.row_3_exact	462	14	right (lower half of TableExactly)	476	452	1,16,228
+51	432	3	17	FullTable.row_3_exact	462	15	right (lower half of TableExactly)	477	453	1,16,256
+51	433	3	18	FullTable.row_3_exact	462	16	right (lower half of TableExactly)	478	454	1,16,258
+51	434	3	18	FullTable.row_3_exact	462	17	right (lower half of TableExactly)	479	455	1,16,266
+51	454	3	19	FullTable.row_3_bounds	492	23	left (TableAtLeast)	515	475	10,20,96
+51	456	3	19	FullTable.row_3_bounds	492	25	left (TableAtLeast)	517	477	10,20,161
+51	457	3	19	FullTable.row_3_bounds	492	26	left (TableAtLeast)	518	478	10,20,449
+51	458	3	19	FullTable.row_3_bounds	492	27	left (TableAtLeast)	519	479	10,20,450
+51	460	3	19	FullTable.row_3_bounds	492	28	left (TableAtLeast)	520	481	10,68,161
+51	463	3	19	FullTable.row_3_bounds	492	29	left (TableAtLeast)	521	484	10,68,179
+51	464	3	19	FullTable.row_3_bounds	492	30	left (TableAtLeast)	522	485	10,68,180
+51	470	3	19	FullTable.row_3_bounds	492	35	left (TableAtLeast)	527	491	10,84,259
+51	472	3	19	FullTable.row_3_bounds	492	37	left (TableAtLeast)	529	493	10,84,290
+51	474	3	19	FullTable.row_3_bounds	492	39	left (TableAtLeast)	531	495	10,84,294
+51	477	3	19	FullTable.row_3_bounds	492	42	left (TableAtLeast)	534	498	84,163,286
+51	480	2	19	FullTable.row_2_exact	538	2	right (lower half of TableExactly)	540	502	1,16
+51	484	2	20	FullTable.row_2_bounds	549	2	left (TableAtLeast)	551	506	10,19
+51	485	2	20	FullTable.row_2_bounds	549	3	left (TableAtLeast)	552	507	10,20
+51	486	2	20	FullTable.row_2_exact	538	6	right (lower half of TableExactly)	544	508	10,68
+51	487	2	20	FullTable.row_2_bounds	549	4	left (TableAtLeast)	553	509	10,84
+51	488	2	20	FullTable.row_2_bounds	549	5	left (TableAtLeast)	554	510	10,96
+51	489	2	20	FullTable.row_2_exact	538	7	right (lower half of TableExactly)	545	511	10,258
+51	490	2	20	FullTable.row_2_bounds	549	6	left (TableAtLeast)	555	512	10,275
+51	491	2	20	FullTable.row_2_bounds	549	7	left (TableAtLeast)	556	513	84,163
+51	493	1	21	FullTable.row_1_exact	560	1	right (lower half of TableExactly)	561	516	10
+51	494	1	21	FullTable.row_1_exact	560	2	right (lower half of TableExactly)	562	517	84

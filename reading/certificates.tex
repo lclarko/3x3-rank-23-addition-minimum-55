@@ -1,0 +1,96 @@
+\clearpage
+\section{The program and the two sets of rows}\label{cert}
+
+\subsection{An explicit integer program}\label{upper}
+This is the upper circuit from~\cite{clark}. Number entries, products
+and taps from zero. Start \(a_0,\ldots,a_8\) and \(b_0,\ldots,b_8\)
+with the two input matrices in row order. First evaluate the first
+two columns of instructions below. For \(0\le t<23\) put
+\(p_t=a_{I_t}b_{J_t}\) using these tap lists.
+\input{tap-data}
+Now evaluate the two remaining columns, down the third column first
+and then down the fourth. The nine answers in row order are \(p_{K_j}\),
+\(0\le j<9\).
+\begingroup\small
+\input{tape-data}
+\endgroup
+
+To verify this program, start each input with the nine standard
+basis vectors and the decoder with the 23 standard basis vectors.
+At each gate form the indicated signed sum. Take the \(I,J\) reads
+as rows \(u_t,v_t\), and write \(w_{jt}\) for coordinate \(t\) of
+decoder read \(K_j\). The direct integer test gives, for all
+\(0\le l,m,j<9\),
+\[
+ \sum_{t=0}^{22} u_{tl}v_{tm}w_{jt}
+  =[\,l\bmod3=\lfloor m/3\rfloor\,]\,
+   [\,j=3\lfloor l/3\rfloor+(m\bmod3)\,].
+\]
+There are 27 ones and 702 zeros. This checks every coefficient,
+including products of entries whose inner indices disagree. The
+two input columns use fourteen and thirteen gates. The two decoder
+columns use fourteen each. No orientation change is required in
+running the program.
+
+\subsection{Reading the binary tables}
+The next two pages print all labels needed for \eqref{eq:S} and
+\eqref{eq:M}. The rows use decimal masks with the low bit at \(00\).
+Permuting or transposing one row here means acting on every matrix
+in the multiset by the same coordinate map. Sorting is always with
+multiplicities.
+
+\clearpage
+\subsection{The short rows}\label{shorttable}
+The set \(\Sset\) consists of the ordinary images of the following
+rows. To check each lower bound by a direct search, use budget twelve
+in \sect{price}. The row with eleven nonunits needs the two-helper
+obstruction proved there.
+\begin{center}\small
+\input{short-data}
+\end{center}
+
+For example the following sequence makes row 0 from the nine units.
+The two nontarget sums in it are 54 and 130. Here \(\oplus\) means
+integer bitwise XOR, acting on labels.
+\begingroup\small
+\[
+\begin{aligned}
+48&=16\oplus32 & 44&=256\oplus300 & 438&=130\oplus308\\
+52&=4\oplus48 &364&=64\oplus300 &502&=64\oplus438\\
+308&=52\oplus256 &54&=2\oplus52 &448&=54\oplus502\\
+292&=16\oplus308 &130&=2\oplus128 &503&=1\oplus502\\
+300&=8\oplus292
+\end{aligned}
+\]
+\endgroup
+Read down each column before moving right. The multiplication
+witness for this row is the example of \sect{match}.
+
+\clearpage
+\subsection{The long rows and their use}\label{longtable}
+Take the ordinary images of these rows for \(\Lset\). Rows 0 and 3
+coincide. Keeping both indices makes the inclusion agree literally
+with the formal data. Every row has sixteen distinct nonunits.
+\begin{center}\small
+\input{long-data}
+\end{center}
+
+The following table gives one witness of membership for each
+nonempty placement in Calculation~\ref{calc:match}. Write
+\(g_{a,\rho,\sigma}\) for transpose if \(a=1\), followed by moving
+old row \(i\) to \(\rho(i)\) and old column \(j\) to \(\sigma(j)\).
+Permutations are destination strings. Thus \(201\) sends \(0,1,2\)
+to \(2,0,1\). Let \(e=012\), and use \(S_i,L_\ell\) for the printed
+rows. The placement uses
+\[
+           U=g_{t,e,e} S_i,\qquad V=g_{b,\pi,e} S_j .
+\]
+On the forced output multiset in direct order the last four columns
+certify \(g_{a,\rho,\sigma} W=L_\ell\).
+\begin{center}
+\input{placement-data}
+\end{center}
+For example, in the first line interchange 1 and 2 on each output
+index. The last entries of the triples in \sect{match} then sort to
+long row 0. The table records an image for checking membership.
+No minimality of the list of long rows is required.

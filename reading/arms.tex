@@ -1,0 +1,229 @@
+\section{Restoring three omitted positions}\label{arms}
+
+We treat the spaces of \eqref{eq:H}. Write \(c\) as a binary column
+with the first bit least significant. At 411, \(c=1,2,3\).
+At 413, \(c=4,5,6,7\). In both cases the bottom plane is
+\(\{w:wc=0\}\). The five other retained cells \(R\), the point
+\(P\), the rows \(T,r^\top\) and the forms \(F_c\) are as in
+\app{charts}. The quotient by \(H\) has the five bits \(R\) and
+the bit \(wc\) from the bottom row. In the chart and graph
+calculations we pack second forms by the columns \(X,Y,Z\) of
+\(B\), in other words by the rows of \(V_i^\top\). The ordinary
+nine-bit tables use the rows of \(V_i\).
+
+\subsection{Putting the marked plane in position}\label{orient}
+At 413 the bottom plane is the only pure plane in \(H\). At 411
+there is also the plane along the last column. We must be able to
+move either prescribed pure plane to the bottom before using the
+pure-plane branch. Send \(c\) to the first unit by a right action.
+For \(c=2\) swap the first two coordinates. For \(c=3\) multiply on
+the right by the involution with rows encoded \(1,3,4\).
+Its inverse sends the column \(3\) to \(1\). In the resulting frame
+transpose and interchange the first two rows and the first two
+columns. This preserves \(H\) and exchanges its pure planes. The
+preliminary shear matters for \(c=3\). These operations are made
+before any choice of preferred basis. The remaining transformations
+that put a chart into its representative preserve the bottom row and
+\(P\), taking \(c\) to the corresponding transformed covector.
+
+\subsection{The graph equations}\label{graph}
+On the seventeen exterior positions put \(C_i=R_i\otimes V_i\),
+where \(R_i\) is a five-bit label that may be zero. Their rank is
+at least fourteen since a basis suffices for the five outputs.
+The bottom-row coefficients in the first forms give three relations.
+They are independent since the retained bottom output \(r^\top Bc\)
+has rank three on that row. Hence the paired rank is exactly fourteen.
+
+Choose fourteen actual \(C_i\)'s forming a basis. Restricting the
+relation space to the omitted three positions is an isomorphism,
+since a relation vanishing on all three would be supported on a
+basis. Thus the three omitted first forms \(\sigma_j\) have independent
+bottom parts. The equation \(\sigma=0\) defines a graph \(r=\theta(T)\).
+On it we have a fourteen-term minimum formula covered by
+\app{charts}. In the independent coordinates \(T,\sigma_1,\sigma_2,
+\sigma_3\) we have
+\begin{equation}\label{eq:graph}
+ r=\theta(T)+\sum_{j=1}^3\delta_j\sigma_j,\qquad
+ U_i(A)=u_i(T)+\sum_{j:i\in t_j}\sigma_j .
+\end{equation}
+Here the \(\delta_j\)'s are independent and \(t_j\) is the unique
+subset of the fourteen with sum \(C'_j=R'_j\otimes V'_j\), the
+omitted pair. The second equation follows by comparing coefficients
+of \(\sigma_j\) on the five outputs. Subsets may overlap or be empty.
+
+Let \(b_i,e_j\) be the retained bottom bits on basis and omitted
+positions. Comparing the last retained output gives the complete
+system
+\begin{align}
+      \sum_i b_i u_i(T)V_i(B)&=F_c(\theta(T)),\label{eq:b}\\
+      e_jV'_j+\sum_{i\in t_j}b_i V_i&=F_c(\delta_j).\label{eq:e}
+\end{align}
+Here \(V_i(B)\) denotes evaluation, whereas \(V_i\) alone denotes
+the form. To solve \eqref{eq:b} project each of the six coefficient
+rows modulo the three-space of all \(F_c(z)\). Equivalently at each
+inner index require the three column coefficients to belong to
+\(\langle c\rangle\), imposing the two annihilator equations.
+This is a homogeneous system of 36 equations on fourteen bits.
+Take its entire kernel. Each solution fixes \(\theta\), since
+\(z\mapsto F_c(z)\) is injective.
+
+For nonzero \(R'_j\) obtain the candidate pairs by solving
+\(R'_j\otimes V'=0\) modulo the paired span for every nonzero
+five-bit \(R'_j\). Elimination with tags recovers the unique subset
+for each nonzero kernel choice. Equivalently form every nonempty
+subset sum of the fourteen pairs and keep exactly those whose
+nonzero rows all agree. Contracting with a functional taking \(R'_j\)
+to one shows \(V'_j\in\Span\{V_i:i\in t_j\}\). Both values of \(e_j\)
+must be tried. For \(R'_j=0\) the subset is empty. Then \(e_j=1\)
+because the exterior residue is nonzero, and \(V'_j=F_c(\delta_j)\).
+There are seven such options. The three choices must solve
+\eqref{eq:e} with independent \(\delta_j\)'s.
+
+\subsection{A nonpure plane or three spanning doubles}\label{broad}
+In this branch some selector with a rank-at-most-two correction
+has bottom component \(h\notin\langle c\rangle\). For a nonpure
+plane take the selector with that kernel. For three doubles take
+one of the dual basis selectors, at least two of which have this
+property. Try all three nonzero classes of \(h\) modulo \(c\),
+clearing a pivot bit of \(c\) in the representative, the last bit
+if present and the least set bit otherwise. Adding \(c\) only
+adds the known retained slice.
+
+At 411 call the bottom right unit the corner. If the selector sees
+the corner, \(h\) has last bit one. Some dual selector of a spanning
+triple must see the corner. If the selector killing a nonpure plane
+misses the corner it must see \(P\), since otherwise its kernel would
+be the pure last-column plane. Extend this selector by taking the \(P\) bit and the bottom
+functional \(h\), with last bit zero. Put \(B=(0,0,Z)\) by columns.
+The bottom part of its target vanishes, leaving \(T_0 Z\).
+On the graph the omitted terms vanish, and the two inside hits
+leave a correction of rank at most two on a three-dimensional
+\(Z\) input. Hence some \(z\ne0\) is in its right kernel. Comparing
+coefficients on the two rows of \(T\) gives
+\[
+              (z,0)=\sum_{i=1}^{14} m_i V_{i,Z}(z)\,u_i ,
+\]
+where \(m_i\) are the exterior selector bits. This is the middle
+test of \sect{seed}. It asks only for a kernel vector on the last
+column. Failure excludes only the missing-corner case. A selector
+seeing the corner is still allowed, and at 413 this test is absent.
+
+\step{Choosing a basis for this branch.}
+Use all 1,865,292 bases without requiring a seed. With the column packing above let \(d=\rank V_i^\top\), and \(\bar d\) be the
+dimension of the column space of \(V_i^\top\) modulo \(\langle c\rangle\).
+Assign score
+\[
+             8\bar d+2d+[\text{last row of }V_i^\top\ne0].
+\]
+Among actual bases of the seventeen \(C_i\)'s take one of maximum
+total score. An omitted nonzero pair can replace any basis element
+in its subset. Its score cannot exceed \emph{any} such member's
+score. Keep ties. An inner change acts on the right of the packed
+matrix. A right output change by \(R\) acts by \(R^{-1}\) on the
+left of that matrix and on \(c\). The last row of \(R^{-1}\) is
+the last unit.
+The row shear leaves second forms alone. Thus the comparisons
+survive passage to chart coordinates. Setting \(\sigma=0\) has
+changed no second form. This justifies imposing the exchange test
+after transport.
+
+\step{A necessary bottom slice.}
+For a nonzero omitted pair, the span on \(t_j\) must contain a
+nonzero \(F_c(\delta_j)\) by \eqref{eq:e}. On bottom-only \(A\)
+choose a nonzero \(r=z\) killing the rank-at-most-two correction of
+the required selector. Then \(F_h(z)\) must belong to the span of
+second forms at the detecting positions. By \eqref{eq:graph} the
+nonempty subset \(J\) of omitted forms evaluating to one gives
+\[
+ z=\sum_{j\in J}\delta_j,\qquad
+ F_h(z)\in\Span\bigl(\{V'_j:j\in J\}\cup
+                  \{V_i:i\in\mathop{\triangle}_{j\in J}t_j\}\bigr).
+\]
+Here \(\triangle\) is symmetric difference, since coefficients add
+modulo two. Test all seven subsets and every allowed \(h\) until
+one passes. Before choosing the omitted terms, the span of all
+eligible subset entries enlarged by the whole \(F_c\) space is a
+superset. It too must contain some eligible \(F_h(z)\). Three
+zero-\(R\) choices alone could never pass, since \(F_h(z)\) with
+\(z\ne0\) is outside the \(F_c\) space.
+
+For every basis and direction try the masks of \eqref{eq:b} and all
+unordered triples of the options of \eqref{eq:e} with independent
+responses. Require the bottom test and a repeated exterior residue
+by Lemma~\ref{lem:entry}. Only the seventeen output residues are
+passed on. For each \(c\) choose a unit paired to one with \(c\)
+to lift the bottom bit. Carry \(H\) to its table representative,
+then use its full stabilizer. Different choices of lift differ in
+\(H\). The resulting counts are
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Directions & Before common normalization & Orbits & After tests\\
+\midrule
+\(1,2,3\) &62,528&3,501&2,862\\
+\(4,5,6,7\)&21,719&4,670&4,670\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last tests are \eqref{eq:cap} and individual dyad feasibility.
+A second enumeration projects the five-bit labels modulo each trial
+extra direction, solves for dependencies and recovers \(V'\) from
+a nonzero component. It omits the score and preliminary span screens.
+The sets after normalization and capacities agree in both types.
+This comparison concerns lists, since their input assignments will
+be solved again.
+
+\subsection{A marked pure plane}\label{pure}
+Put \(K\) on the bottom as in the first subsection. The two slots
+in \(H\setminus K\) have \(P\) bit one and independent factors on
+each input by \eqref{eq:replace}. Their matrix has rank two. On the
+graph \(\sigma=0\) the omitted terms vanish, leaving \(G\) of
+\sect{seed} at rank \emph{at most} two. Use the seeds, without any
+choice by score. A chart change fixes \(P\) but can change the
+\(P\) coefficient of an exterior word, so enumerate the masks anew
+in the chart frame.
+
+For each seed with bits \(m_i\), each \(c\), and each solution of
+\eqref{eq:b}, restore the three omitted pairs using \eqref{eq:e}.
+For each try both \(P\) bits \(d_j\), including for a zero projection
+on the five cells. The three additional rows of the \(P\) correction
+are
+\[
+                  Z_j=d_jV'_j+\sum_{i\in t_j}m_iV_i .
+\]
+Use all 28 unordered independent triples of \(\delta_j\) and the
+Cartesian product of their option sets. Equal output choices are
+allowed. The correction on the independent coordinates \(T,\sigma\) is
+obtained by appending \(Z_1,Z_2,Z_3\) to \(G\). At rank two for
+\(G\) each \(Z_j\) must already be in its row space. At rank one test the rank of the entire stack, allowing
+any row to supply the extra direction. Require final rank two.
+Two equal residues above \(K\) are allowed if the containing
+three-space permits six, but a third copy is impossible.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(\rank G\)&\((c,b)\) choices & Independent triples$^{\,*}$ & Rank two & After point caps\\
+\midrule
+1&778&378,368&135,808&135,808\\
+2&5,604,960&460,157,368&460,157,368&303,218,488\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\(\ast\) With options, after the individual row tests, summed over seeds.
+\end{center}
+Among the rank-one starts 39,312 choices remain of rank one and
+203,248 exceed two. Both are rejected only at the joint test.
+
+Read the seventeen labels from \(R,m,b\) and the three restored
+terms, adjoining twice the common \(P\) residue of the inside pair.
+Swap rows 0 and 2 and multiply on the right by an invertible matrix
+with last column \(c\). This takes \(K\) to \(\langle1,2\rangle\)
+and places the retained bottom bit at \(02\). All 774,543 distinct
+literal lists pass the individual dyad test. There are 83,514 orbits
+under the plane stabilizer and 38,483 lists after all capacities.
+They enter the union directly. No marker restriction or condition on
+how another pair was ordered survives. Omitting the fifteen rank-one
+seeds in a control loses 79 questions even after union, so retaining
+them has a visible effect before the final price tests.

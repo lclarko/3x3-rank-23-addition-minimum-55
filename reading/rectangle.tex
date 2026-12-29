@@ -1,0 +1,313 @@
+\section{The pure axis and its planes}\label{rectangle}
+
+The argument here is independent of the square enumeration used in
+\app{charts}. It applies before any price restriction. Its numerical
+inputs are the bounds for the following four projections.
+\begin{center}\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Product retained & Removed basis & Type & Bound\\
+\midrule
+Two rows, three columns & \(1,2,4\) &410&15\\
+Same, modulo a rank-one direction & \(1,2,4,8\) &248&14\\
+Same, modulo a rank-two direction & \(1,2,4,80\) &249&14\\
+Two rows, two columns & \(1,2,4,8,64\) &87&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+The inner dimension is always three. The last row removes a cross.
+We may set ignored variables to zero and extend forms back by zero,
+so these are precisely the required rectangular problems.
+
+Let the rectangle be multiplication of a \(2\times3\) matrix \(A\)
+by a \(3\times3\) matrix \(B\). Write its factors as \(R_i,V_i,W_i\),
+with \(R_i,W_i\) of size \(2\times3\). Taking the adjoint of right
+multiplication interchanges \(R_i,W_i\) and transposes \(V_i\).
+The \emph{right support} of a family of rectangular matrices is the
+span of their rows. A nonzero \(ab^\top\) has right direction \(b\).
+
+\begin{lemma}[Paired span of a rectangle]\label{lem:rectangle}
+In a length-fifteen rectangle the \(R_i\otimes V_i\) are independent.
+Every other nonzero elementary tensor in their span is the sum of two
+of them with equal \(V_i\).
+\end{lemma}
+Elementary refers to the two whole factors. Their individual matrix
+ranks can exceed one.
+
+\subsection{Reducing the lemma to a small binary code}
+Independence follows from minimality. The \(W_i\) are distinct,
+since projecting away a repeated output leaves at most thirteen
+terms, and both possible quotient bounds are fourteen. The \(R_i\)
+are distinct by reflection.
+
+At most two \(W_i\) have the same right direction. Move the direction
+to the last coordinate. Let \(j\) terms disappear on dropping the
+last output column and let \(q\) be the rank of the other second
+forms on the last input column of \(B\). Set that column to linear
+functions of the first two columns, killing \(q\) independent pivots.
+The square bound gives \(j+q\le4\). Instead restrict \(B\) to the
+last column in the common kernel of those forms. The product has
+flattening rank \(2(3-q)\) on \(A\), supplied by \(j\) slots. Combining
+\(2(3-q)\le j\) with the first inequality gives \(j\le2\).
+Reflection gives the same property for \(R_i\).
+
+Append the proposed new pair with output zero. The sixteen pairs
+now have a unique nontrivial relation. Let \(S\) be its support,
+\(N\) the complement, and
+\[
+ k=|S|,\qquad m=16-k,\qquad r=\dim\Span\{R_i:i\in S\}.
+\]
+Any \(s\in S\) can be deleted by adding its output to the remaining
+outputs in \(S\). This gives a minimum rectangle and leaves \(N\)
+unchanged. Sizes one and two are excluded by the choice of the new
+point. At size three the two original first forms are different,
+so their pair sum can be elementary only with equal second forms.
+Suppose henceforth \(k\ge4\). Every two first forms survive some
+deletion, hence all sixteen are nonzero and distinct. Thus \(r\ge3\).
+
+The vectors \((V_i(B))_{i=1}^{16}\), where \(V_i(B)=\ip{V_i}B\),
+form a binary linear code of dimension nine. The evaluation is
+injective since \(AB=0\) for all \(A\) implies \(B=0\). Delete
+one position in \(S\), obtaining a length-fifteen code. For any
+\(B\ne0\) the corresponding map on \(A\) has rank \(2\rank B\).
+Weight one is impossible. Weight two forces \(B\) of rank one.
+The two \(R\)'s span the input forms of this slice and have a
+common right direction. The two \(W\)'s likewise have a common
+right direction. Weight three would give rank two. If both triples
+of rectangular labels were independent the map would have rank
+three. Thus one triple spans a two-space, necessarily the input or
+output space of the rank-two slice. Three labels would have one
+right direction, a contradiction.
+
+In the original code any nonzero word of weight at most four is
+supported on \(N\). For weights one or three delete a miss in \(S\).
+For two or four touching \(S\) delete a hit. In particular \(m\ge4\).
+Indeed, if \(k\ge13\), set all coordinates outside thirteen chosen
+members of \(S\) to zero. Seven parity checks leave a subcode of
+dimension at least six and distance at least five. Take a six-space
+and append overall parity. Its 63 nonzero words have even weight at
+least six and average weight at most \(14\cdot32/63<8\).
+Choose a word of weight six and project onto its eight zero positions.
+The kernel is precisely its line by the distance bound. For a nonzero
+image, one of its two lifts has at most three ones in the removed
+positions, so the image has distance at least three. This dimension-five
+code of length eight would require eight distinct nonzero columns
+in a parity check of height three. A zero column or an equal pair
+would give weight one or two, and only seven different nonzero
+columns are available.
+
+\subsection{Reading the check columns}
+
+Choose a full parity check matrix beginning with the \(r\) independent
+checks obtained from coordinates of
+\(\sum_{i\in S}R_i\otimes V_i=0\).
+The distinct column values on \(N\) form a set \(X\) in dimension at
+most \(7-r\). It omits zero and contains no three distinct values
+summing to zero. Translation by any of its members gives a disjoint
+copy. Thus \(t=|X|\le2^{6-r}\).
+
+Two equal check columns give a word supported on that pair. A third
+equal column would force three \(R\)'s in the same direction.
+There are \(d=m-t\) classes of size two, called double classes here.
+They refer to check columns, independently of repetitions of target
+words. Their \(R\) directions \(b_i\) are all distinct, as are their
+\(W\) directions \(c_i\).
+
+Let \(A_0\) be annihilated by the \(R\)'s on \(S\). Its dimension is
+\(6-r\). Only \(N\) supplies the product on \(A_0\). For any plane of
+right directions at least \(6-r\) positions of \(N\) have \(W\)
+outside that support. Indeed choose a nonzero column \(v\) annihilating
+the plane. The map \(A\mapsto(B\mapsto ABv)\) is injective on \(A_0\).
+We shall use this count several times.
+
+Represent each row of \(A\) as a column vector. The map for fixed
+\(B\) is \(I_2\otimes B^\top\). At a double class, writing
+\(R=u b_i^\top,\ W=w c_i^\top\), the two hits give
+\[
+ (P+P')\otimes C_i=I_2\otimes B_i^\top,\qquad
+             P=wu^\top,\quad C_i=c_i b_i^\top .
+\]
+Thus \(P+P'=I_2\) and \(C_i=B_i^\top\). The two \(w\)'s are a
+basis and the two \(u\)'s are dual, so both projectors have trace
+one. The \(C_i\) are independent since their codewords have disjoint
+supports. Any zero sum of distinct check values gives a codeword
+on choosing one position of each value. For a zero sum among double
+classes the sum of the two diagonal blocks of its map is both zero
+and the sum of the selected \(C_i\). Hence the double check values
+are independent and \(d\le7-r\).
+
+\step{Four values summing to zero.}
+Suppose two of the four are double classes \(i,j\). Then all \(W\)'s
+in the four classes are supported in \(\langle c_i,c_j\rangle\).
+To see this, choose representatives of the other two classes.
+Varying the choices at \(i,j\) gives four transposed input matrices
+\[
+                  M,\quad M+C_i,\quad M+C_j,\quad M+C_i+C_j .
+\]
+Their ranks are one or two by weight four. If all have rank one,
+\(M\) shares a factor with each of \(C_i,C_j\), so it is
+\(c_i b_j^\top\) or \(c_j b_i^\top\). In either case the last matrix
+has rank two. At a rank-two choice the four outputs are a basis of
+the rank-four slice image, whose right support must be the plane of
+the two distinct directions. The directions at \(i,j\) are unchanged
+on switching representatives, and the other two choices were arbitrary.
+
+\subsection{Excluding ranks at least four}
+
+Since \(4\le m\le2t\le2^{7-r}\), rank six is impossible. At rank
+five the two double classes account for all four positions, in one
+right plane, contradicting the count on \(A_0\).
+
+At rank four, \(A_0\) has dimension two. If its right support has
+dimension \(p\), the \(B\) flattening has rank \(3p\), since the
+columns of \(B\) are tested independently. At \(p=1\), \(A_0\)
+consists of all \(ab^\top\) for one fixed nonzero \(b\), and the
+outputs span six dimensions. Thus \(m\ge6\) in all cases and
+\(3\le t\le4\). Four distinct values in dimension at most three
+with no shorter dependence sum to zero. At least two are double,
+so \(t=4\) violates the count on \(A_0\).
+
+For \(t=3\) all three classes are double, \(m=6\), and their \(c_i\)
+are independent by the same count. The six \(W\)'s are a basis.
+Also \(p\le2\). At \(p=1\), reading the six output coordinates in
+this basis shows that each \(V\) on \(N\) uses only \(b^\top B\).
+Indeed each coordinate is nonzero for some restricted input, and it
+vanishes whenever \(b^\top B=0\). Now impose that last condition and
+allow arbitrary \(A\). The nine other slots in a punctured rectangle
+must supply a \(2\times2\) by \(2\times3\) product. This needs eleven
+by cyclic symmetry of the square tensor.
+
+At \(p=2\) the \(B\) flattening forces all six \(R\) restrictions
+nonzero. Write \(e_i\) for the basis dual to \(c_i\). Reading each
+coordinate in class \(i\) gives
+\[
+             (u^\top A)Be_i=(u^\top A b_i)V_{ij}(B)
+               \qquad (A\in A_0).
+\]
+Thus each \(u^\top A\) ranges over a line whose generator pairs to one
+with \(b_i\). The two lines for the first class span the right support.
+Their coefficients vary independently because \(A_0\) is two-dimensional
+and the covectors are a basis. The third nonzero covector has
+two-dimensional image and cannot occur. All three distinct \(b_i\)
+must therefore pair to one with the same two independent vectors.
+There are only two solutions.
+
+\subsection{Excluding rank three}
+
+Now \(k\le7\) by distinctness, so \(m\ge9,\ 5\le t\le8,\ d\le4\).
+Every right plane must miss at least three positions on \(N\).
+
+For \(t\ge6\) the check values lie in an affine three-flat missing
+zero. Otherwise there is an odd dependence, since the assignment of
+one to every value would fail to extend to a linear functional.
+A shortest odd dependence is a circuit, of size five in dimension
+at most four. It consists of a basis and its sum. Any sixth vector is
+a sum of two or three basis vectors and gives a forbidden triple,
+using the fifth vector in the latter case.
+
+\step{Seven or more values with at least two doubles.}
+Translation by the difference of two double values partitions the
+eight points into pairs. Every other complete pair forms a zero sum
+of four with those doubles. Thus at most one class, of size at most
+two, escapes their right plane.
+
+\step{Six values.}
+Choose three double classes, which exist since \(m\ge9\). They
+determine an affine plane in the flat. If its fourth point is present,
+the four-value argument puts those four classes in a common right
+plane. The two other values have the same difference as some pair
+of the chosen three, so their classes lie there too.
+If the fourth point is absent, the other three values in the parallel
+plane have the same three pair differences as the chosen three.
+Dependent \(c_i\)'s then put all classes in one right plane.
+For independent \(c_i\)'s each of the other classes belongs to two
+different such right planes. Their intersection is a direction already
+occupied twice, impossible.
+
+\step{Eight values with one double.}
+Here \(m=9,k=7\). The eight values span four dimensions. The code
+shortened to \(N\) has dimension \(9-4=5\), so the projection to
+\(S\) has dimension four. Its check columns are the seven nonzero
+vectors of a three-space, namely the \(R\)'s on \(S\) in basis
+coordinates. The words of weight three span this projection. For
+example the supports \(123,145,246,167\), in binary numbering, are
+independent zero sums.
+
+Every lift of such a word has even weight on \(N\). Otherwise the
+sum of its \(N\) columns lies in the affine flat, which is full.
+Replacing that part by the one matching column gives a word of
+weight four meeting \(S\). The shortened code on \(N\) is even too.
+Hence \(\sum_{i\in N} V_i=0\). But \(A_0\) has full right support.
+If \(Ab=0\) on \(A_0\) for a nonzero \(b\), the three nonzero
+\(ub^\top\) all belong to the span of the seven \(R\)'s, so all occur
+there. Deleting a fourth member leaves three with that direction.
+Full right support forces rank nine on \(B\), contradicting the
+dependence of the nine forms.
+
+\step{Five values.}
+Four independent double values and one singleton remain. The latter
+is a sum of three or four doubles. A sum of three leaves at most two
+positions outside the plane forced by the four-value argument. Assume
+it is the sum of four. For a two-by-two block map \(T\) take
+\[
+                 (T_{12},T_{21},T_{11}+T_{22}).
+\]
+This vanishes for \(I_2\otimes M\). Hence the singleton's triple is
+the sum of the four selected triples. The patterns
+\((P_{12},P_{21},\tr P)\) are
+\((0,0,1),(1,0,1),(0,1,1)\), by trace one and determinant zero.
+Group the \(C_i\) according to these three patterns, and call the
+sums \(S_0,S_1,S_2\) in that order, with an empty sum zero.
+The three blocks for the singleton are therefore
+\[
+                     (S_1,\ S_2,\ S_0+S_1+S_2).
+\]
+The first two recover \(S_1,S_2\), and adding all three recovers
+\(S_0\). Thus their span is exactly the span of the nonempty group
+sums. These sums are independent since they use disjoint subsets of
+the independent \(C_i\). Writing \(c'_j,b'_j\) for the transposes
+of the singleton output and input rows, the same blocks are
+\[
+        c'_1 b'_2{}^\top,\quad c'_2 b'_1{}^\top,\quad
+                  c'_1 b'_1{}^\top+c'_2 b'_2{}^\top .
+\]
+
+If either rectangular label has rank one, every element of this span
+has rank at most one. Some group contains at least two members.
+A sum of \(j=2,3,4\) of the \(C_i\) has rank at least two. Indeed
+write it as \(UV^\top\) with the selected \(c_i,b_i\) as columns.
+The bound \(\rank U+\rank V-j\) suffices by distinctness except
+when \(j=3\) and both ranks are two. Then \(\ker U\) is the all-ones
+line and \(\im V^\top\) is the even-weight plane, with zero intersection.
+
+If both labels have rank two the three blocks are independent, by
+independence of the four row products. The group sizes are \(1,1,2\).
+The sum of two \(C_i,C_j\) has column space \(\langle c_i,c_j\rangle\)
+since the two \(b\)'s are independent. All four distinct \(c_i\)
+would lie in \(\langle c'_1,c'_2\rangle\), a plane. This eliminates
+the last case and proves Lemma~\ref{lem:rectangle}.\hfill\proofmark
+
+\subsection{Returning to length 23}\label{rectapply}
+
+Let \(s\) slots be supported on the last output row. On the exterior
+let \(Q_i\) denote the top two rows of the output. The \(Q_i\otimes V_i\)
+span at least fifteen dimensions. A basis alone suffices for the
+projected rectangle by changing the first factors. Thus \(s\le8\).
+At dimension fifteen reflect this minimum rectangle and apply
+Lemma~\ref{lem:rectangle}, transposing \(V\) back. Each of the
+\(8-s\) extra columns is a duplicate or a sum of two basis columns
+with common \(V\). In the latter case the extra column also has that
+\(V\). The resulting relations form a basis, by their extra positions.
+On a bottom-row-only first input the exterior coefficients belong to
+this relation space because the top product vanishes. Thus the
+exterior contribution uses at most \(8-s\) independent second forms.
+Even with \(s\) inside terms the required rank nine on \(B\) is
+impossible.
+
+The paired dimension is therefore at least sixteen. The restrictions
+of the exterior first forms to the bottom row have rank at most
+\(7-s\) by the same relation argument, and positive rank since the
+interior alone cannot supply nine. Thus \(s\le6\). If a plane there
+contains \(t_0\) slots, take a nonzero functional on the row killing
+the plane. On bottom input its target has rank three. Hence
+\(3\le(7-s)+(s-t_0)\), giving \(t_0\le4\).

@@ -1,0 +1,401 @@
+\section{Enumeration rules and intermediate checks}\label{alg}
+
+This appendix gives the finite calculations behind
+\eqref{eq:S}. Counts of recursive visits describe particular
+traversals. The objects to compare across traversals are the
+questions, grouped solutions with their selectors, and restored lists.
+
+\subsection{Coordinates and canonicalization}\label{canonical}
+For a binary subspace reduce a basis with the highest set bit as
+pivot, clearing each pivot in all the other rows. A representative
+of a coset has all pivot bits zero. Deleting the pivot coordinates
+and numbering the remaining bits from low to high gives quotient
+coordinates. Reinsert zeros to lift. For a subspace of dimension \(d\)
+the pivot set and at most \(d(9-d)\) further bits determine it.
+Enumerate all subspaces in a quotient by taking each pivot set,
+putting one at each pivot and filling the nonpivot columns below
+each pivot in bit significance in every way. Alternatively start
+at zero and repeatedly adjoin one outside vector, discarding duplicate
+reduced spaces. For each preimage find its type by transporting its
+basis under the \(2\cdot168^2\) actions of \sect{bounds}. Store
+both the unrestricted bound and the active cap.
+
+For lists in a fixed quotient use the least sorted image under all
+actions preserving the removed space, acting on lifted words and
+reducing again. A transport to a standard space is obtained by trying
+the same full action until the image basis spans the requested space.
+Two choices differ by its stabilizer. Since the input coordinates can
+be changed by the corresponding full tensor action and will be solved
+afresh, this identification preserves the existence of an extension.
+Use the geometric action only up to the grid test of \sect{price}.
+
+As checks, the quotient incidence totals are
+\(8\cdot2{,}825+6\cdot29{,}212=197{,}872\). Enumerating the original
+orbits in the opposite pivot order by closure under a row cycle, a
+row addition and transpose gives 8,283,458 distinct subspaces.
+Checking distinctness and the Gaussian total in each dimension
+also checks that the chosen actions suffice. For each stored
+incidence the second calculation checks the actual preimage, including
+zero, and its orbit.
+
+\subsection{The five direct families}\label{families}
+The entries in the next table are the types of four-spaces above
+directions eligible to repeat, with the number of such directions
+as a subscript. The type 249 option, one direction each at 414
+and 416, is omitted only as a choice of mark. The other three
+types of \(H\) have no 249 direction in this table.
+\begin{center}\small
+\begin{tabular}{@{}rll@{}}
+\toprule
+\(H\)&General marks&Additional marks\\
+\midrule
+414&\(266_{24}\)&\(252_3\)\\
+416&\(256_2,257_2,258_4,266_2,270_2,271_8\)&\\
+427&\(270_6,323_{12},325_4,326_4\)&\(252_3\)\\
+428&\(256_1,266_4,323_4,327_2,331_4\)&\(268_2\)\\
+432&\(257_6,270_6,323_6,325_6,345_6,349_1\)&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Mark a general repeat when one exists. In the additional pass only
+the indicated additional type and 249 may repeat. Test every
+multiplicity from two to the point capacity, including three at
+268. A stabilizer acts on the possible marks. One representative
+per orbit suffices because no basis of \(H\) or plane in \(H\)
+has yet been chosen.
+
+In the following procedure \(B(S)\) denotes the right side of
+\eqref{eq:cap}, and \(a(y)=B(\langle y\rangle)\) reduced to one
+when repetition at \(y\) is disallowed and its capacity exceeds one.
+\begin{enumerate}
+\item With mark \(x\) of multiplicity \(d\), form the 31 pairs
+\(\{y,y+x\}\), choosing the smaller member first. Choose a total
+\(n_y\) for each pair between zero and
+\[
+          \min\{a(y)+a(y+x),B(\langle x,y\rangle)-d\}.
+\]
+Require sum \(17-d\). Drop a prefix exceeding any containing-space
+bound or for which the remaining maxima do not reach the required
+sum. Check all bounds for spaces containing \(x\) at completion.
+\item Try every integer
+\(\max(0,n_y-a(y+x))\le j\le\min(n_y,a(y))\) on the first member
+and put \(n_y-j\) on the other. A subspace missing \(x\) contains
+at most one member of each pair. Test its bound as soon as the last
+relevant split is known. A test may be dropped if the sum of the
+maximum possible contributions does not exceed its bound.
+\item Keep a full list if each slot has a common feasible dyad for
+all its hitting slices, as in \sect{rank}. Normalize and take the
+set within the pass.
+\end{enumerate}
+All prefix rejections use upper bounds on nonnegative counts or an
+upper bound on the capacity left. No unassigned slot can reverse one.
+A second traversal marks a greatest eligible non-249 type, uses the
+mark stabilizer on totals and tries all ordered lifts of the slots.
+It agrees on the list sets by type. Its dyad test checks all
+\(511^2\) input pairs before combining pairs with identical tests.
+
+\subsection{Exact recursion for the two quotient sizes}\label{recursion}
+
+Let \(O\) be the unfilled slots and \(s_Y\) the number hit by \(Y\).
+Frozen slots count as filled. We maintain
+\({M_Y=S_Y+\sum_{i\notin O}\ip{Y}{w_i}D_i}\)
+with \(\rank M_Y\le s_Y\) after the tests of Lemma~\ref{lem:rank}.
+\begin{center}\small
+\begin{tabular}{@{}l@{}}
+\toprule
+\textsc{Extend}\((O,M,\text{assigned pairs})\)\\
+\quad If \(O=\varnothing\), count a leaf and check independence in each equal-residue group.\\
+\qquad On dependence, assert that the plane is pure and return.\\
+\qquad Recheck the quotient on all 81 unit pairs, then test selectors.\\
+\qquad Emit the solution with its passing selector set if this set is nonempty. Return.\\
+\quad Return if any \(\rank M_Y>s_Y\).\\
+\quad For each \(i\in O\), start \(C_i\) with the allowed nonzero pairs in this frame.\\
+\qquad For every hitting \(Y\) retain only \(uv^\top\) with \(\rank(M_Y+uv^\top)<s_Y\).\\
+\quad Choose \(i\) with smallest \(|C_i|\). For every \((u,v)\in C_i\) do\\
+\qquad \(M'_Y\gets M_Y+\ip{Y}{w_i}uv^\top\) for all probes.\\
+\qquad \textsc{Extend}\((O\setminus\{i\},M',\text{assignment extended at }i)\).\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the last hit \(s_Y=1\), so \(\rank M'_Y<1\). Later slots leave it zero.
+If \(s_Y=0\) initially, the root test forces \(M_Y=0\).
+The 81 unit pairs give a separate check. At the pure plane, dependence
+in either family precludes an active lift (\sect{solve}), so we count
+such leaves but skip this check.
+
+\step{Permitted normalizations.}
+If a rank-one probe \(Y=ab^\top\) has exactly three hits, the
+three dyads give two dual bases for the rank-three slice. A common
+inner change puts them at \(ae_j^\top,e_jb^\top\) in the chosen
+order. Freeze these positions and subtract their contributions.
+Every equal-label group meeting this probe is hit in full. Otherwise
+select the first slot at the root using only the unassigned problem
+and take one representative per common inner orbit of possible
+dyads. Freeze that slot. Each initial orbit has a representative
+in the admissible set by invariance of the targets. No later choice
+of a new inner frame is allowed.
+
+Within an equal group put the \emph{unfrozen} second forms in reduced
+echelon order with increasing least pivots. It suffices to enforce
+the pivot conditions pairwise between assigned rows. Order the frozen members first for the purpose of writing the
+change of basis. Its matrix on second forms is
+\(\operatorname{diag}(I,G)\) and on first forms
+\(\operatorname{diag}(I,G^{-\top})\). Independence permits reduction
+on the second block alone. A frozen row is neither reduced nor
+used to clear a pivot. Thus each subtracted dyad stays fixed while
+the whole group sum is preserved. During this recursion only the projected
+equations and the group-invariant necessary selector test are used.
+Actual bases are restored as in \sect{restore}.
+
+\step{Implementing the tests.}
+Use tagged row reduction to obtain preimages and the left kernel.
+Its annihilator is the allowed first image. Back substitution from
+the free columns gives the right kernel and thus the other image.
+At a tight test intersect both allowed sets and test the pairing.
+With one spare hit impose the first membership only when the other
+fails. With two spare hits stop processing this test. In particular
+on a nine-row matrix, \(s_Y\) plus the nullity already exhibited
+being at least eleven suffices. Each nonzero label is hit by half of
+the full dual space. Domains can be searched second form first, with
+the possible first forms stored as bit sets. Stop counting an
+alternative slot once its count reaches the best complete count.
+Only a completely enumerated slot may be used for branching.
+
+Here are the figures at seventeen. The last column counts occurrences
+with a passing selector, before identification by group sums.
+\begin{center}\small
+\begin{tabular}{@{}rlrrr@{}}
+\toprule
+\(H\)&Pass&Questions&Leaves&Retained\\
+\midrule
+411&Graph&2,862&543,965&165,290\\
+413&Graph&4,670&879,916&398,459\\
+414&General&17&0&0\\
+414&252&873&152&152\\
+416&General&3,362&1,684&1,684\\
+427&General&8,233&210&210\\
+427&252&7,809&87&87\\
+428&General&274&15,210&15,210\\
+428&268&2&0&0\\
+432&General&16,338&3,014&2,673\\
+\bottomrule
+\end{tabular}
+\end{center}
+In total the first two rows supply 7,532 questions and the rest
+36,908. Empty branches are part of the check.
+
+\subsection{Lift counts and the union}\label{splits}
+
+For each triple consisting of a type \(H\), a passing selector \(f\)
+and a sorted list modulo \(H\), take \(K=\ker f\) in \(H\).
+At 411 and 413 omit pure kernels here because \sect{pure} handles
+them. Use each distinct triple once. Move \(K\) to standard form.
+Write \(x\) for the additional direction of \(H/K\).
+For \(s\) equal residues with lifts \(y,y+x\), try the whole integer
+range for the number given bit one, from
+\(\max(0,s-a(y))\) to \(\min(s,a(y+x))\), now using the individual
+capacities above \(K\). The 2,825 subspaces containing \(x\) count
+both added slots and see each whole group or none of it. Check those
+caps before splitting. For a space missing \(x\) mark every position
+for which one lift belongs and record the required bit. Count
+agreements with the proposed bit assignment among marked positions.
+This implements \eqref{eq:cap} exactly.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+From&\(K\)&Starts&Splits&Pass caps&Pass dyads&Distinct\\
+\midrule
+Direct&478&44&2,151,936&33,959&27,381&24,135\\
+&480&327&8,985,824&44,417&36,048&30,463\\
+&481&29&147,776&176&127&116\\
+&482&8&40,960&3&3&2\\
+&483&91&1,639,936&400&323&287\\
+Graph&479&419&1,800,832&0&0&0\\
+&480&8,795&267,920,064&213,132&177,137&146,493\\
+&481&1,257&17,724,160&489&383&299\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the full plane stabilizer. For instance the
+44,417 in the direct row at 480 counts splits. A separate traversal
+in its coordinates counted 44,127 distinct literal lists at that
+stage. Both give 30,463 normalized questions after the dyad test.
+That traversal tests all \(2^{17}\) ordered choices for each of
+10,970 starts, including distinct orders within groups. The two
+source sets agree for every plane. Union with \sect{pure} and
+\app{axis} gives Calculation~\ref{calc:domains}. No plane type has
+been dropped on the basis of a previous negative answer.
+
+\subsection{Nineteen positions and the first response}\label{first}
+
+The optional grid test uses the 784 grids of \sect{price}. A grid
+can have at most two units in the plane by independence. For every
+nonzero residue it must have no more units projecting there than
+the multiplicity in the list. Starting with projected input words,
+repeatedly add available pairs whose XOR is an exterior target
+residue. Ignoring zero is harmless since it only copies a value.
+The original tape with no nontarget wires would project to such a
+calculation. Keep every grid success and every axis source for the
+one-double second test, 21,851 plus 366 further questions.
+
+The next table is the result of solving again and restoring
+\emph{all} bases before the first response. The second column of
+counts indicates permission to perform the second one-double
+correction only. The first correction and two-double tests apply
+to every question.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\(K\)&Questions&Second&Retained&Restored&Rank two&Lower\\
+\midrule
+478&62,255&4,046&90,687&1,082,847&895,055&0\\
+480&173,170&18,107&71,027&2,654,073&2,304,849&0\\
+481&398&19&54&2,718&14,488&0\\
+482&2&0&6&486&1,440&0\\
+483&287&45&57&477&4,108&0\\
+\midrule
+Total&236,112&22,217&161,831&3,740,601&3,219,940&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A first answer of rank zero or one would require resolving an
+additional case. The calculation explicitly tests for and stops on
+either. A deficient \emph{second} response is retained in the
+one-double test.
+
+For reproducibility the first-input four-space used in \sect{restore}
+has basis \(311,195,410,37\) as input words. Number its elements by
+four-bit coefficient vectors. Use pairs \(0<i<j<i\mathbin{\mathrm{xor}}j\)
+to select the two smallest nonzero members of each plane.
+For either member \(p\) the linear system on the mask has columns
+\((p^\top u_i)v_i\) and right side \(S_Y^\top p\), adjusted by the
+known singleton dyad for a second correction. Enumerate the complete
+affine solution space, recompute the matrix and discard ranks above
+two. This gives Calculation~\ref{calc:first}.
+
+There are 3,111,018 second problems in the screened one-double
+calculation. Among 53,102 successes, 9,629 have the required
+multiplicity. They give 546 distinct lists at 478 and 1,456 at 480.
+For two doubles, 69,011 simultaneous choices yield 14,966 lists
+with the required pattern before deduplication, giving 2,062,
+1,184 and 97 distinct lists at \(478,480,483\), respectively.
+Expand every two-double join and verify the full tensor. Compare
+the set after the pattern test with the one passed to pricing.
+
+\subsection{Three doubles and a low-rank example}\label{example413}
+
+Among the 708 retained occurrences at seventeen whose passing selectors
+span, the largest equal-residue group has size two. The restoration
+check stops on a larger group. Groups of three occur at earlier stages.
+For each of the 708 occurrences restore all group bases and apply the
+detection tests to the individual dyads. Require a spanning triple on
+the same restored basis. Only the four branches shown contribute.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(H\)&Retained, spanning&Restored&Individual test&Mask joins\\
+\midrule
+411&435&18,423&769&3,068\\
+413&187&4,383&386&1,070\\
+427&60&33,048&0&0\\
+432&26&234&26&264\\
+\bottomrule
+\end{tabular}
+\end{center}
+We need rank two on each of the three selectors by the merge argument
+in \sect{restore}. At 432 all \(3^3\) factorizations of the last three
+pairs are expanded, giving 7,128 tensors. Check every tensor and that
+each block has one marked list. At 411 and 413 one factorization per
+final pair is enough. Further exterior repeats remain allowed.
+
+\step{Why a blanket rank test would be unsafe.}
+Here is one full exterior frame at \(H=\langle1,2,32\rangle\).
+Read the triples down each group of columns, then from left to right.
+\begin{center}
+\input{low-data}
+\end{center}
+Number these positions from zero. Use the selector with evaluations
+\((0,0,1)\) on the displayed basis, extended by word 32.
+The two masks \(118368,118369\) in \eqref{eq:mask} give respectively
+the dyads \((72,4),(73,4)\). To check either example, replace bit 5
+of each exterior output by the corresponding mask bit and append the
+indicated dyad with output 32. On every input-unit pair the error is
+in \(\langle1,2\rangle\). These are length-eighteen expressions modulo
+a pure plane. Trying every one of the \(2^{17}\) masks for each of
+the seven selectors, using extensions spanned by \(1,2,32\), gives
+38 rank-two answers on that same selector and none on the others.
+The two displayed masks are the only lower-rank answers. Their
+selector span has dimension one, insufficient for the triple.
+Neither example conflicts with the nineteen-position table.
+
+\newpage
+\subsection{Checks across implementations}\label{cross}
+
+\step{Grouped equations.}
+The primary recursion visits 91,085,478 nodes, reaches 3,922,932
+leaves and retains 745,596 occurrences. The retained counts in the
+tables are primary occurrences before identification by group sums
+and the common inner action. A different choice of input
+order, pivots and inner normalization visits 66,476,783 nodes and
+retains 544,997 occurrences. To compare, take for each distinct
+residue the sum of its dyads. Keep these matrices indexed by residue
+and attach the set of passing selectors. Identify records only up to
+a single common inner change, by trying all 168 changes or by fixing a
+basis from the singleton first forms in fixed label order when these
+span the inner index. The column and row spaces of each group sum
+are exactly the two group spans by independence. Thus these records
+preserve all data needed to regenerate the bases and apply the
+relaxed test. Both calculations discard answers with no eligible
+selector. The two resulting sets agree separately at every one of
+280,552 questions, including empty sets. Count distinct comparison
+records separately for each question and sum. At nineteen the 161,831
+retained occurrences give 73,557 records. At seventeen the 583,765
+retained occurrences give 148,431. The total is 221,988.
+
+\step{Missing bits.}
+The opposite-side check uses two disjoint three-spaces of \(B\) with
+bases \(299,93,230\) and \(184,449,241\). For every residual of
+rank at most two there is a nonzero right kernel vector in each.
+For the 49 choices \(p,p'\) make the eighteen-bit columns
+\((D_i p,D_i p')\), solve for the two requested responses and
+enumerate every affine solution. Test full rank and remove repeated
+masks. Try every selector on the restored frames, without the
+individual test. At seventeen these are the 56,088 frames from the
+708 retained occurrences whose passing selectors span. At nineteen use all frames.
+For the second correction take the other complementary selector.
+Ordered first factorizations can alternatively be found among the
+nine pairs of nonzero column and row vectors in the rank-two spaces,
+keeping the six that leave rank one.
+
+Compare the sets of marked lists per block for the screened single
+double and for two doubles. Compare two- and three-double multiplicities
+by grouped source and marked list, accounting for the 27 expansions
+at 432. Comparisons use the same starting grouped answers. Raw
+one-double histories and orders of basis vectors are immaterial.
+With the one-double screen omitted, all
+\(6\cdot3{,}219{,}940=19{,}319{,}640\) second problems are tested.
+This adds 16,208,622. Among the resulting 9,998 distinct lists
+only nineteen grid placements have all nine units among the targets.
+In none does target closure reach the whole list.
+
+\step{Prices.}
+For the primary streams an independent reader takes 27,846 rows,
+12,573 distinct marked lists. Expand the 784 grids by dual coordinates.
+There are 15,161 distinct literal problems with demand at most thirteen,
+including 13,929 with demand thirteen, 1,188 with demand twelve
+and 44 with demand eleven.
+Here is an alternative to the chronological helper search. Enumerate
+sets of up to \(13-q\) extra nonzero words outside the targets and
+units, even allowing ones that may prove impossible to make.
+Close from the units, adding only allowed words. Mark success exactly
+when all targets are reached. An actual tape witnesses such a set
+and the order of closure gives an actual tape, since unused extra
+words cost nothing. The trials with zero, one and two helpers number
+15,161, 603,724 and 5,292,980. There are 48 successful literal
+multisets in these grid coordinates. Expanding source occurrences
+gives 532 links from 273 source rows. Minimizing under the 72 ordinary
+actions gives precisely the 32 rows in \app{cert}, with 2,304
+different images after expanding those actions. This checks
+Calculation~\ref{calc:price}. The extra unscreened single-double
+lists were checked separately above.

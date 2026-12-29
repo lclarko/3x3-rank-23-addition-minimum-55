@@ -1,0 +1,161 @@
+\clearpage
+\section{The numerical input and its reduction}\label{num}
+
+The tables at the end of this appendix give every condition basis in
+the numbering of~\cite{rrlean}. The column \(b\) is the all-length
+outside bound. The column \(c\) is the final active cap used in the
+enumeration, including the improvements proved here. A star on the
+index selects one of the 167 cited components. For each starred row we use the following statement with its
+basis \(D_0\) and value \(b\).
+\begin{quote}
+For any \(n<b\) and any \(n\) triples of nine-bit words, there
+exist binary \(A,B\) with \(\ip{A}{d}=0\) for every \(d\in D_0\)
+such that the proposed sum in \eqref{eq:identity} differs from
+\(AB\) in at least one cell.
+\end{quote}
+The triples in \texttt{FullTable\_01\_Defs.lean} (lines 93--98)
+have integer entries. What matters here is the field on which the
+program is tested. The validity test in \texttt{FullTable\_02\_Defs.lean}
+(lines 18--43) uses \(\mathbb Z/2\). Only the parities of the entries
+matter, and every binary list lifts using zeros and ones.
+Repetitions and zero terms are allowed. See \sect{bounds} for
+the change of roles.
+
+\step{Locating all 167 statements in the cited release.}\label{locator}
+Use the files in \texttt{lb22\_zenodo/} of~\cite{rrlean}.
+For a starred index \(i\), let \(d\) be the number of basis masks
+in its row. In \texttt{FullTable\_03\_Theorems.lean} find the
+element statement for \texttt{conditions\_of\_element} \(i\)
+in \texttt{FullTable.row\_}\(d\)\texttt{\_exact}, substituting
+the numeral for \(d\). Take the right conjunct of
+\texttt{TableExactly}, namely \texttt{TableAtLeast} with value \(b\).
+For precisely the following starred indices use
+\texttt{FullTable.row\_}\(d\)\texttt{\_bounds} instead and take
+the \emph{left} conjunct of the indicated pair.
+\begin{center}\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+\(d\)&Indices using the bounds statement\\
+\midrule
+5&159, 185, 206, 207, 210, 212, 213, 218, 232, 236, 237, 240, 244\\
+4&334, 335\\
+3&429, 454, 456, 457, 458, 460, 463, 464, 470, 472, 474, 477\\
+2&484, 485, 487, 488, 490, 491\\
+\bottomrule
+\end{tabular}
+\end{center}
+This selects 134 lower halves of equalities and 33 lower bounds
+in twelve theorems. Within each theorem count all its element statements in source order,
+starting at one, to obtain a conjunct number. For instance index 159
+is the second element of \texttt{FullTable.row\_5\_bounds} (line
+266). We use 17, the lower endpoint of the interval from 17 to 18.
+
+Indices \(i\) start at zero. \texttt{FullTable\_03\_Defs.lean}
+reads the masks at \texttt{table[}\(i\)\texttt{]!}.
+The equality \texttt{FullTable.table\_is\_the\_campaign\_table}
+in \texttt{FullTable\_02\_Theorems.lean}, lines 84--85, identifies
+this list with \texttt{wang\_table} in \texttt{FullTable\_02\_Wang.lean}.
+Its hexadecimal masks are printed here in decimal. In both, bit
+\(3i+j\) is entry \((i,j)\), starting at \(00\), by
+\texttt{mask\_matrix}. Read each table down the columns from left to right.
+We give the remaining numerical argument of~\cite{clark} below.
+
+\subsection{Counting outside larger spaces}\label{union}
+Proceed by increasing index. For an unstarred row \(D\) before 495,
+apart from 321, either the bound is zero or use earlier spaces
+\(T_j\supset D\) transported by invertible row and column changes
+and possible transpose. One with \(b(T_j)\ge b(D)\) suffices.
+Otherwise find \(s\) such spaces covering all 512 words with
+\begin{equation}\label{eq:union}
+            \sum_{j=1}^s b(T_j)>(s-1)(b(D)-1).
+\end{equation}
+Each occurrence outside \(D\) is counted outside at most \(s-1\)
+of these spaces, and each inside occurrence contributes zero.
+Summing their inequalities proves \(b(D)\).
+
+To find a certificate, enumerate the subspaces of \(\M/D\), identify
+each preimage by its reduced orbit representative and use only earlier
+indices. After the single-space test, assign each candidate cost
+\(b(D)-1-b(T_j)\). Include all zero-cost candidates. Repeatedly pick
+an uncovered word, branch over every candidate containing it and stop
+a branch at total cost exceeding \(b(D)-2\). This is precisely
+\eqref{eq:union}. A cover must contain a candidate at every branch.
+Equivalently verify the supplied short lists of transports by subspace
+inclusion, union and the displayed integer test. There are 327 such
+reductions including index 0, the full space with bound zero.
+Index 495 is the zero-dimensional space. It and index 321 require
+the following two arguments.
+
+\subsection{Block tests and the length bound}\label{block}
+
+In this subsection the marked leg is the \emph{first} input.
+Replace its nine coordinate variables by \(3\times3\) binary blocks
+\(F_{ij}\) and write \(F(x)=\sum x_{ij}F_{ij}\). If the nine-by-nine
+matrix formed by the three-by-three array of blocks \([F_{ij}]\) is invertible, then
+\begin{equation}\label{eq:block}
+                     \sum_t\rank F(U_t)\ge27 .
+\end{equation}
+Indeed the scalar slices for the first input, tensored with their
+blocks and added, act independently on the three columns of the
+second input. Each column sees the full block array, hence rank
+nine. A summand contributes a rank-one map from the second input
+to the output tensored with its block, of rank at most
+\(\rank F(U_t)\). This also proves the test when some terms are zero.
+
+For the zero condition space, suppose there were at most 21 nonzero
+first labels. A label of matrix rank two or three would leave at
+most twenty outside its line, violating the bound 21 at 493 or 494.
+All nonzero first labels would have matrix rank one. Put
+\(F_{ij}=E_{ji}\), where \(E_{ji}\) is a matrix unit. The block
+array interchanges two tensor indices and is invertible, while
+\(F(x)=x^\top\). Equation~\eqref{eq:block} gives a contradiction.
+This proves \(b(0)=22\) at row 495. In particular none of the later
+steps about tape prices is used here.
+
+\subsection{The exceptional step at 321}\label{row321}
+Let \(D=\langle1,10,160,306\rangle\). We give the finite check for
+\(b(D)=18\). Representatives for the nonzero cosets are the 31
+nonzero sums of \(2,4,16,32,64\). Assume at most seventeen slots
+outside \(D\). Each of the 89 quadruples below denotes a containing
+space \(T\). For \((i,l,r,t)\), take row \(i\), transpose its words
+if \(t=1\), then multiply on the left by \(G_l\) and on the right
+by \(G_r^\top\), with \(G_0,\ldots,G_{167}\) the invertible
+nine-bit matrices in increasing decimal order. Check \(D\subseteq T\).
+The number of exterior residues in \(T/D\) is at most \(17-b(T)\)
+by \eqref{eq:outside}. Indeed if \(a\le17\) slots lie outside
+\(D\) and \(j\) of these lie in \(T\), then
+\(b(T)\le a-j\le17-j\). Some \(T\) has \(b(T)=17\), forcing
+\(a=17\). Deleting a zero exterior summand would violate this same
+bound. Thus all seventeen exterior slots are live.
+
+\begin{center}\small
+\input{cuts-data}
+\end{center}
+Assign multiplicities to the 31 residues using the one-direction
+maxima among these tests, total seventeen. Check all 89 inequalities
+on the sums in each subspace. Exactly 99 multisets remain. To
+reproduce the count, choose the next multiplicity from zero to the
+minimum unused allowance over tests containing it, stopping if the
+remaining one-direction capacities cannot fill the list.
+
+For each of the next thirty quintuples prescribe \(F\) on
+\(2,4,16,32,64\), in that order, and put \(F(D)=0\).
+These nine prescribed basis values determine \(F\) and hence
+\(F_{ij}=F(E_{ij})\). Test the block array for rank nine, then use
+\eqref{eq:block} on the seventeen residues. The vanishing on \(D\)
+makes this independent of the chosen lifts.
+\begin{center}\small
+\input{operators-data}
+\end{center}
+All thirty arrays are invertible. The union of their exclusions
+contains 83 of the lists. For each remaining list and each slot,
+try all nonzero pairs \(V,W\). At every hitting probe \(Y\in D^\perp\)
+the map \(M:B\mapsto YB\) must have
+\(\rank(M-wv^\top)\le s-1\), with \(s\) the number of hits on
+that list. Here \(w,v\) are the flattened direct output and second
+form. Require the \emph{same} pair at every hit of the slot.
+Each of the sixteen lists has a slot with no such pair.
+This proves the exceptional step and completes the numerical
+reduction.
+
+\input{bounds-layout}

@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+\input{title-block.tex}
+\newcommand{\proofmark}{{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{.62em}\rule{.62em}{0pt}}}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{claim}[theorem]{Finite calculation}
+\newenvironment{proof}{\par\smallskip\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill\proofmark\par\smallskip}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Sset}{\mathcal S}
+\newcommand{\Lset}{\mathcal L}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\bd}{\operatorname{cap}}
+\newcommand{\cost}{\lambda}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+
+\newcommand{\sect}[1]{\S\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\step}[1]{\par\medskip\noindent\textbf{#1}\enspace\ignorespaces}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv\kern.12em#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi.org/10.5281/zenodo.#1}}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=8000 \widowpenalty=8000 \displaywidowpenalty=8000
+\renewcommand{\labelitemi}{\(\bullet\)}
+\raggedbottom
+\begin{document}
+\paperopening
+\input{opening}
+\input{model}
+\input{entry}
+\input{method}
+\input{matching}
+\input{verification}
+\clearpage
+\appendix
+\input{rectangle}
+\input{geometry}
+\input{charts}
+\input{arms}
+\input{axis}
+\input{algorithms}
+\input{certificates}
+\input{numerical}
+\input{references}
+\end{document}

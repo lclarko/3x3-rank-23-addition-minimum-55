@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the preprint when using these verification materials."
+type: software
+title: "Verification materials for The minimum is 55 additions"
+authors:
+  - family-names: "Clark"
+    given-names: "Lane"
+    orcid: "https://orcid.org/0009-0007-3752-2848"
+version: "v1"
+url: "https://doi.org/10.5281/zenodo.25727730"
+preferred-citation:
+  type: generic
+  title: "The minimum is 55 additions. Rank-23 multiplication of 3 × 3 integer matrices in the ordinary basis"
+  authors:
+    - family-names: "Clark"
+      given-names: "Lane"
+      orcid: "https://orcid.org/0009-0007-3752-2848"
+  year: 2026
+  version: "v1"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25727730"
+  url: "https://doi.org/10.5281/zenodo.25727730"
+  notes: "Preprint"

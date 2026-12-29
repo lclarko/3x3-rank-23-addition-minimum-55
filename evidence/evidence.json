@@ -1,0 +1,681 @@
+{
+  "checks": {
+    "B": {
+      "command": "\"$PY\" -B -IS proof55/replay.py bits ../verify-bits --finite ../verify-main",
+      "expected": "34 comparison files and 22 unscreened output streams.",
+      "requires": [
+        "F"
+      ]
+    },
+    "D": {
+      "command": "\"$PY\" -B -IS proof55/replay.py coverage ../verify-cover --finite ../verify-main",
+      "expected": "39 matching files. Alternative domain and helper checks, plus an omission control.",
+      "requires": [
+        "F"
+      ]
+    },
+    "F": {
+      "command": "\"$PY\" -B -IS proof55/replay.py finite ../verify-main",
+      "expected": "108 successful jobs and 171 data files with a valid completion record.",
+      "requires": []
+    },
+    "O": {
+      "command": "\"$PY\" -B -IS proof55/replay.py opposite ../verify-other --finite ../verify-main",
+      "expected": "33 comparison files, equal grouped sets and selector masks per question.",
+      "requires": [
+        "F"
+      ]
+    },
+    "Q": {
+      "command": "\"$PY\" -B -IS proof55/replay.py quick",
+      "expected": "Signed circuit, addresses, 32 short witnesses, all budget-12 exclusions, 2304 images, two matching rounds and low-rank probes.",
+      "requires": []
+    },
+    "R": {
+      "command": "\"$PY\" -B -IS proof55/replay.py roots ../verify-roots",
+      "expected": "14 data files with the square census, chart cover, seeds and deletion checks.",
+      "requires": []
+    },
+    "address": {
+      "command": "\"$PY\" -B -IS proof55/replay.py authority ../verify-bounds --archive \"$RR_ARCHIVE\"",
+      "expected": "Source extracts, emitter and theorem bodies match the pinned external archive.",
+      "requires": []
+    },
+    "control": {
+      "command": "\"$PY\" -B -IS rectangle/controls.py proof55",
+      "expected": "Negative controls and a full identity attaining both caps.",
+      "requires": []
+    },
+    "examples": {
+      "command": "\"$PY\" -B -IS entry/face_examples.py proof55",
+      "expected": "32 tapes. Eight four-double rows give 32 choices of three doubles with the fourth outside. Separately, ten doubled points lack a collision of distinct exterior values when other repeats remain outside.",
+      "requires": []
+    },
+    "force": {
+      "command": "\"$PY\" -B -IS proof55/replay.py force",
+      "expected": "24576 placements. The two rounds leave 1843 then 322 triples and force 14 matches.",
+      "requires": []
+    },
+    "index": {
+      "command": "\"$PY\" -B -IS index_check.py",
+      "expected": "25 article labels, referenced source hashes and 167 numerical addresses.",
+      "requires": []
+    },
+    "integrity": {
+      "command": "\"$PY\" -B -IS proof55/replay.py recheck ../verify-main",
+      "expected": "171 primary files plus ordered job logs and output inventory identities.",
+      "requires": [
+        "F"
+      ]
+    },
+    "lean": {
+      "command": "\"$PY\" -B -IS proof55/replay.py formal ../verify-lean --lean-bin \"$LEAN_BIN\"",
+      "expected": "119 modules, 12 axiom reports, fresh kernel replay and two required negative controls.",
+      "requires": []
+    },
+    "numbers": {
+      "command": "\"$PY\" -B -IS restricted.py",
+      "expected": "327 earlier-row certificates. Row 321 has 99 lists, 83 block and 16 scalar exclusions.",
+      "requires": []
+    },
+    "pairs": {
+      "command": "\"$PY\" -B -IS proof55/replay.py pairs ../verify-pairs",
+      "expected": "Five matching outputs, including the alternate pairing calculation and regenerated Lean data using the printed long rows.",
+      "requires": []
+    },
+    "printed": {
+      "command": "\"$PY\" -B -IS printed.py ../reading",
+      "expected": "Short and long lists, both examples, placements, table, 89 transports and 30 block maps agree.",
+      "requires": []
+    },
+    "rec": {
+      "command": "\"$PY\" -B -IS recount.py ../verify-main/out",
+      "expected": "Eight split totals. Graph at 481 gives 17724160.",
+      "requires": [
+        "F"
+      ]
+    },
+    "rect": {
+      "command": "\"$PY\" -B -IS rectangle/check.py proof55",
+      "expected": "Four source addresses, 187 incidence cases and 2025 block patterns.",
+      "requires": []
+    },
+    "upper": {
+      "command": "\"$PY\" -B -IS upper.py",
+      "expected": "729 integer coefficients per witness. Stage costs 14+13+28 and 13+14+28. Signed summand correspondence.",
+      "requires": []
+    },
+    "upper-source": {
+      "command": "\"$PY\" -B -IS upper.py ../reading",
+      "expected": "55 gates and 55 reads in the TeX data agree with the verified program.",
+      "requires": []
+    },
+    "wire": {
+      "command": "\"$PY\" -B -IS entry/verify.py ../verify-wire --lean-bin \"$LEAN_BIN\"",
+      "expected": "9 modules, 12 declarations, fresh kernel replay and finite wire and probe checks.",
+      "requires": []
+    }
+  },
+  "claim_key": "The key is the article LaTeX label. A check may be a control or conditional transfer. Read its scope. Regenerated example paths are relative to the parent of evidence/.",
+  "claims": {
+    "arms": {
+      "checks": [
+        "F",
+        "D"
+      ],
+      "depends_on": [
+        "charts",
+        "seed",
+        "lem:entry"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/branches.cpp": "219af6f47d01ef2ca9fbdd0c18dfabdcca1e44f7e8935e4a2c7b5dad856c6d90",
+        "proof55/alternate/other_lifts.cpp": "1e371d6438603c00d73b8e0a2706187125af54e222d266516b8b37a9f59ffdcf",
+        "proof55/src/broad.cpp": "317190e1231f311ec200ebb8f22772904ae8e72f70ca095a6a62b838c64465cf",
+        "proof55/src/broaden.cpp": "7c351cdec94308347458d6b47a2e06ee8989c31ea1f238f6ef3b144bf1ccf4b4",
+        "proof55/src/project478.cpp": "acde9d2fefdcc3a26a286ccbc8f2154d0b2a1c59a773eb6170ad2012f68bfd97"
+      },
+      "label": "Appendix D",
+      "page_start": 32,
+      "regenerated_examples": [
+        "verify-main/out/core/a411.tsv",
+        "verify-main/out/core/a413.tsv",
+        "verify-main/out/pure.tsv"
+      ],
+      "scope": "All bases before the graph preference. The pure plane uses both seed ranks. Includes 2862, 4670 and 38483 questions."
+    },
+    "axis": {
+      "checks": [
+        "F",
+        "D"
+      ],
+      "depends_on": [
+        "seed",
+        "deletion",
+        "lem:entry"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/other_lifts.cpp": "1e371d6438603c00d73b8e0a2706187125af54e222d266516b8b37a9f59ffdcf",
+        "proof55/src/axis.cpp": "219cd86ee8aa96e8a80c14f39ac29339ce62f36403e7741153397a4cf65a4b59",
+        "proof55/src/base14.hpp": "43a09a52c73353a0acaa02485785aee3103c971f0d5c0a4bc4d9fe72fb83a710"
+      },
+      "label": "Appendix E",
+      "page_start": 35,
+      "regenerated_examples": [
+        "verify-main/out/axis19.tsv",
+        "verify-main/out/axis3.tsv"
+      ],
+      "scope": "409 normalized plane questions and 6476 literal three-double lists."
+    },
+    "calc:domains": {
+      "checks": [
+        "F",
+        "D",
+        "O",
+        "rec"
+      ],
+      "depends_on": [
+        "arms",
+        "axis",
+        "lem:rank",
+        "deletion"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/other_five.cpp": "f1af3fc558bb5f1266adbcdfd4252ea9bd1e1395a3c51dd4e436baf4979d56c0",
+        "proof55/alternate/other_front.cpp": "8c3e6545ff69964a7b3b94c48af57ed9c745b0a2b00439f5d1529f4b5dab350f",
+        "proof55/certificates/coverage.sha256": "89d362e218b396a23e1c99fd043cbf19ff6721334b208432dcdb3863d27c81af",
+        "proof55/certificates/finite.sha256": "8c185091d111c04fd166ef142ffa6cbe3de444f3c3165ae1fe1e2db13f1df4df",
+        "proof55/src/collisions.cpp": "75395523965cb6abe64ea8faac61005388cca1e8ef5a1cb25e32b0653f6bae20",
+        "proof55/src/front19.cpp": "55b35238326cd01ded979e27b8a09259db40101a5eee8c0bcc38c5c22f75c1ce",
+        "proof55/src/ledger.py": "b05f0da0316fb48e87f1d010d915fd3025dc52d092701673c2ce1c7f5d95dcf8",
+        "proof55/src/union19.cpp": "82fb25f65e83646c2c6aac4b9344a6565e29128ea43ef98363de81722048e1ff",
+        "recount.py": "5cb5e9bf9fa0700b68b299b7502264bc81f558d0e7b75277369550debdccfabc"
+      },
+      "label": "Calculation 4.2",
+      "page_start": 14,
+      "regenerated_examples": [
+        "verify-main/out/all19.tsv",
+        "verify-main/out/traversal.tsv"
+      ],
+      "scope": "44440 questions at seventeen, 236112 at nineteen. The plane union includes every route."
+    },
+    "calc:first": {
+      "checks": [
+        "F",
+        "B"
+      ],
+      "depends_on": [
+        "solve"
+      ],
+      "evidence_sha256": {
+        "proof55/certificates/bits-totals.tsv": "a05b581b5d0c180cd2b909c4173f3bc5802e8e7519422b6cb2633fe21dc5f7e2",
+        "proof55/certificates/bits.sha256": "a9c56a0eb53e00d07bc35040acab357cb9a23876d1a5083e825c0a15adc6089e",
+        "proof55/src/complete.hpp": "5d8c7ba668a35a798141315322e960c639d05a9e34ca5e3b7b8eba0fa57d84a9",
+        "proof55/src/final19.cpp": "c11158b2a4956ce17db0a650507f8b15a41ff9c5385410ed20d7d6674b9f655f",
+        "proof55/src/second_bits.cpp": "c250ec68af410251e8ca366ad5b2e928c582cfba49e8b78b5184092b768b0a27"
+      },
+      "label": "Calculation 5.1",
+      "page_start": 15,
+      "regenerated_examples": [
+        "verify-bits/out/counts.tsv"
+      ],
+      "scope": "For the 22 plane blocks in counts.tsv, the frames and hits[2] columns total 3740601 and 3219940 respectively. Both lower-rank counts are zero. See Appendix F."
+    },
+    "calc:match": {
+      "checks": [
+        "force",
+        "Q",
+        "pairs",
+        "printed"
+      ],
+      "depends_on": [
+        "lem:rank"
+      ],
+      "evidence_sha256": {
+        "proof55/certificates/long-rows.json": "d6b1e397ecc8753171d68652deaecdcbcbfa431aaa107ee71bd37f37e8471b09",
+        "proof55/certificates/matches.tsv": "6958f735495956190e02b501a57fb8780b5699fa3fb986a20e7e2c64f691be31",
+        "proof55/formal/Roster.lean": "dca96f75f9c3db5e0becaea3d1d314ece5d5e0b817d16b5e89f36758be539d9c",
+        "proof55/src/force.py": "25b59c1ee946759894c3f19af3fcf9007afbfb0122c07775f690df0fbae0cea1",
+        "proof55/src/lean_data.py": "1d31d316ab00b88ec4ea86d15564efeef607a793cc07796702dc2b1b99d1227f",
+        "proof55/src/match.py": "9f0125518352d5acd7d3169d487842642a84d80c31806518e8ae09866b62c92e"
+      },
+      "label": "Calculation 7.1",
+      "page_start": 19,
+      "regenerated_examples": [],
+      "scope": "All 24576 relative placements use only the short rows for matching. Fourteen force the triples. Each third leg has sixteen distinct nonunits. Membership is compared with the supplied long rows after generation."
+    },
+    "calc:price": {
+      "checks": [
+        "F",
+        "D",
+        "B"
+      ],
+      "depends_on": [
+        "calc:first",
+        "example413",
+        "axis"
+      ],
+      "evidence_sha256": {
+        "expected-single.sha256": "bdffc86dee63b5a5f95cd86f962aa3c37efb512da6e736e5966e7a1c8a07664a",
+        "proof55/alternate/helper_truth.cpp": "bf1baf18267f6f9db87c6fa21e9032fd822438ed6d8d860809f178f57cf31cf4",
+        "proof55/certificates/roster-links.tsv": "6cf038504dc6e283d844f64456198c3bd30415470073cd837e7e05e549235ade",
+        "proof55/certificates/roster.json": "ae4fba893200a6490408732bf8fcf78b7a71ae2ee34aca6e77eac2ff6ad0d204",
+        "proof55/src/grids.py": "be3af5c5520684de00def2e9f1f7281dd1a59164d93d0c8f4c44fc5936e970fc",
+        "proof55/src/single_end.py": "02f87644d96c1b74def37a3413a67ec12af6dbf0783fc8d0839728a76b119725",
+        "proof55/src/singles.py": "58346acb071914aad5504d8de2a2014248d886fd9f493f2853e27a48652c82ba"
+      },
+      "label": "Calculation 6.1",
+      "page_start": 17,
+      "regenerated_examples": [
+        "verify-main/out/end/roster.json",
+        "verify-main/out/end/roster-links.tsv",
+        "verify-bits/single.sha256"
+      ],
+      "scope": "784 grids per marked list. 532 source links to 32 classes, 2304 ordinary images. No one-double success even without the screen."
+    },
+    "charts": {
+      "checks": [
+        "R",
+        "D"
+      ],
+      "depends_on": [
+        "num",
+        "lem:rank"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/other_charts.cpp": "9169403fb31dd637bbec160e3d3c90d6d58ce7eb7ec0eb02c718d6a73c83dcbc",
+        "proof55/alternate/second_square.cpp": "cfbb6436d36367c8f0595391ac6710c9a65640faa46c4ca79ea4f155a2916c25",
+        "proof55/alternate/tree.hpp": "2642f62ce247241e239a39c1d4c4b6fecefeecfb5462d07f0a4395e1f6e621c0",
+        "proof55/certificates/roots.sha256": "c8c7d889915e4170e011e5139f9046b6c8f879c690144b836a3f97c327111747",
+        "proof55/src/bases.cpp": "a7ce79ddc553e05ab19714b91d266e8841488a8f3832b213be48c80c809f47e7",
+        "proof55/src/charts.py": "b6cc9e60005c4583663914df2ef258d5bf2da22c2a5e91ac13f81d78f4268f38",
+        "proof55/src/square.cpp": "c19c6cc14d10e82a6e07d6bebf31136956acc9e77a81828daebfb094345724ff"
+      },
+      "label": "Appendix C",
+      "page_start": 29,
+      "regenerated_examples": [
+        "verify-roots/out/square.tsv",
+        "verify-roots/out/skip14.tsv",
+        "verify-roots/out/chart-witness.tsv"
+      ],
+      "scope": "349 square lists, 504 normalized formulas, 10008 spaces, 58 charts and 1865292 bases."
+    },
+    "deletion": {
+      "checks": [
+        "R",
+        "D"
+      ],
+      "depends_on": [
+        "prop:caps"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/other249.cpp": "ed025158fbd26b1e855b139d0e8e9c9f0027371ceb7189c2699de2ba3eb3ce89",
+        "proof55/src/bound14.hpp": "45fdc9dca06b3f391666123858a1cd9e3658c1243ca18dafa3a845638e3281f8",
+        "proof55/src/early.cpp": "d4e55fd418b4e2c6380b56bd9169ff81857f8ab007b3042fec58e1a679a97945"
+      },
+      "label": "Section B.3",
+      "page_start": 28,
+      "regenerated_examples": [
+        "verify-roots/out/other249.txt"
+      ],
+      "scope": "Eight at 249 forces a containing 89 at eleven. The 1575 literal deletion questions have no requested contact."
+    },
+    "eq:M": {
+      "checks": [
+        "force",
+        "Q",
+        "lean",
+        "printed"
+      ],
+      "depends_on": [
+        "calc:match"
+      ],
+      "evidence_sha256": {
+        "proof55/formal/Optimal.lean": "ac1be4a96a7f2fae1dc9f17c7220c85b0708fc7a77d60762f9054484c961cdec",
+        "proof55/formal/Roster.lean": "dca96f75f9c3db5e0becaea3d1d314ece5d5e0b817d16b5e89f36758be539d9c",
+        "proof55/src/force.py": "25b59c1ee946759894c3f19af3fcf9007afbfb0122c07775f690df0fbae0cea1"
+      },
+      "label": "Inclusion M",
+      "page_start": 4,
+      "regenerated_examples": [],
+      "scope": "Given two short rows in a single identity the third is an ordinary image of a named long row. Lean checks the consequence, not this inclusion."
+    },
+    "eq:S": {
+      "checks": [
+        "F",
+        "D",
+        "O",
+        "B"
+      ],
+      "depends_on": [
+        "lem:entry",
+        "calc:domains",
+        "solve",
+        "calc:first",
+        "calc:price"
+      ],
+      "evidence_sha256": {
+        "proof55/certificates/roster.json": "ae4fba893200a6490408732bf8fcf78b7a71ae2ee34aca6e77eac2ff6ad0d204",
+        "proof55/formal/Optimal.lean": "ac1be4a96a7f2fae1dc9f17c7220c85b0708fc7a77d60762f9054484c961cdec",
+        "proof55/src/plan.py": "d241818e464ef53834c724d8ab79fc5d95b0dd256d1aa78dcb54bfae7c0123a4"
+      },
+      "label": "Inclusion S",
+      "page_start": 4,
+      "regenerated_examples": [],
+      "scope": "Any single short leg at active length 23 with unrestricted partners belongs to the short rows. External to the Lean implication."
+    },
+    "example413": {
+      "checks": [
+        "Q",
+        "F",
+        "B",
+        "printed"
+      ],
+      "depends_on": [
+        "solve"
+      ],
+      "evidence_sha256": {
+        "proof55/certificates/low-413.tsv": "72a871aad123319f31286f48a5bb880a400e7bd9f0636f31e8729ff6d53072d3",
+        "proof55/src/low.py": "e1ad8f1eb1a875a4878e3660b90bfdb84d80b37baa29c1548b76c0c8536d2cfd",
+        "proof55/src/three.cpp": "9ee8aa2a7f340ab6daee6f69e9e6fa187fba2a81909ae2a885446e4b0c707a5a"
+      },
+      "label": "Section F.6",
+      "page_start": 41,
+      "regenerated_examples": [],
+      "scope": "Two rank-one masks on the same frame at seventeen, no spanning triple there. All spanning joins checked separately."
+    },
+    "lem:barriers": {
+      "checks": [
+        "Q",
+        "lean"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "proof55/formal/Roster.lean": "dca96f75f9c3db5e0becaea3d1d314ece5d5e0b817d16b5e89f36758be539d9c",
+        "proof55/formal/WireBound.lean": "ff3c0f8621aa9b12644bf1563c5a7abc72805a0041743130a788b5f1c06e6473",
+        "proof55/src/quick.py": "92d1db52d354024409fa0ed0d0988f15ce5787a3a35d5d161e6a552b2a1061ff"
+      },
+      "label": "Lemma 6.2",
+      "page_start": 17,
+      "regenerated_examples": [],
+      "scope": "Price floor for supplied rows. Lean checks barriers. The direct verifier separately excludes budget twelve."
+    },
+    "lem:cut": {
+      "checks": [
+        "wire"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "entry/Isolated.lean": "04b60c8d3e80666efddeed1f38dc252285094dd4e4b1ae30d34d39c6ba2315ac",
+        "entry/Signal.lean": "267ef6955b919105265150ce9cbd06821e9b3c6202833e57196e04bcd9b53144"
+      },
+      "label": "Lemma 3.3",
+      "page_start": 8,
+      "regenerated_examples": [],
+      "scope": "Inside and exterior span intersection on an arbitrary well-formed XOR tape with coordinate units."
+    },
+    "lem:entry": {
+      "checks": [
+        "wire",
+        "examples"
+      ],
+      "depends_on": [
+        "lem:cut",
+        "lem:visible",
+        "prop:caps"
+      ],
+      "evidence_sha256": {
+        "entry/Admission.lean": "85ec87f639acaab9548080d1746df56f686dcb9c9491dbcedd3de351c5a30a55",
+        "entry/Doubles.lean": "5ee5090bcf5c745b5cb871e9f405171de71921cb504128fc6d046ee573b02c40",
+        "entry/Triangle.lean": "48639a424b9ffd84f1232d3927e3c29deadbe5adc6a8d1242c6ae8f3954c4a14",
+        "entry/Zone.lean": "ef28a87345ed09f4d387679d1606c92e1b0d06029dbcdc548bce828180fabd74",
+        "entry/face_examples.py": "4067013fd11060fae034fd25db9fc8ddd50a4208eb992bb5ae4a4fb86e60457c"
+      },
+      "label": "Lemma 3.4",
+      "page_start": 8,
+      "regenerated_examples": [],
+      "scope": "Implications on supplied subspaces and wire data. Selection and geometric coverage are in the article."
+    },
+    "lem:rank": {
+      "checks": [
+        "F",
+        "O"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "proof55/src/controls.cpp": "9744a00c562513f150b09934569d5d8d365017ee8b951ce16ada3093ffe0b866",
+        "proof55/src/opposite.cpp": "3cc3a93dee05dcbf87eb35a87fc0e9c8235de7cfb43381dd528f4cf4db8c57e4",
+        "proof55/src/solve.hpp": "f25e7c039c902af7f8e14d7d8a9c379d86ea676c544720fdb2b3a98c11e906c1"
+      },
+      "label": "Lemma 4.1",
+      "page_start": 10,
+      "regenerated_examples": [],
+      "scope": "Hand proof of the dyad rank update. Direct finite tests are controls."
+    },
+    "lem:rectangle": {
+      "checks": [
+        "rect",
+        "control"
+      ],
+      "depends_on": [
+        "num"
+      ],
+      "evidence_sha256": {
+        "proof55/CHECKS.sha256": "c81d395072829542f0b0064e5d458f3b119fb4278a76bf972487867d0f576187",
+        "rectangle/attainment.json": "4cf7add5cf586bfe95cb8720c8832635de541c71a3e429a33931a0ae8e27ead3",
+        "rectangle/check.py": "498c7aa205ce378fc5324bdacbbb815e58702afcb56fa8c7a435644612bef881",
+        "rectangle/controls.py": "f0eb6dcf83c9969f3f3feb790b41d04fa3a401289625270e20f78d9f3c8a350b"
+      },
+      "label": "Lemma A.1",
+      "page_start": 22,
+      "regenerated_examples": [],
+      "scope": "Hand proof using the four bounds at 410, 248, 249 and 87. Arithmetic controls do not prove the full lemma."
+    },
+    "lem:reverse": {
+      "checks": [
+        "lean"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "proof55/formal/edition/AddLB/Main.lean": "296552d0581cc0d159ab51e38b847adf26dbe7d318fa10a31b6a37bec7ff42f0",
+        "proof55/formal/edition/AddLB/Transpose.lean": "ee12cd5aec5767f63bb082dd7056d41842152673387632c52706512163b31901",
+        "proof55/formal/edition/AddLB/Zred.lean": "b205788904aed19bd7983a2d9ac229549f8da5e8e98bed99502886e0785d0083",
+        "proof55/formal/edition/Mission53/Dead.lean": "bbe0e038e95af4a5a1af348bc0e8de012e94db9bceee55a35d223e8c888fe5c3",
+        "proof55/formal/edition/ProgramProof/RunWires.lean": "f1943bf64b22a1bacb797f3e4b5d4899a2b547942c017ee1fbcbb8b9c30b163c"
+      },
+      "label": "Lemma 2.2",
+      "page_start": 4,
+      "regenerated_examples": [],
+      "scope": "Decoder reversal and binary reduction. Cost bound does not assume exact equality with each paid price."
+    },
+    "lem:visible": {
+      "checks": [
+        "wire"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "entry/Zone.lean": "ef28a87345ed09f4d387679d1606c92e1b0d06029dbcdc548bce828180fabd74",
+        "entry/sweep.py": "2168478690b2ea0449c2837b35e012097c7e8230b32868e30109e0ef7cb945d4"
+      },
+      "label": "Lemma 3.2",
+      "page_start": 7,
+      "regenerated_examples": [],
+      "scope": "Elementary visibility proof. Finite tests cover 831981 probe spaces. Dense is assumed in the wire transfer."
+    },
+    "num": {
+      "checks": [
+        "Q",
+        "numbers",
+        "address",
+        "lean",
+        "printed",
+        "index"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "proof55/formal/Cited55.lean": "1c8fddfe0d3e3bbd18a3e0529989a9aca1516db650aa42903be0526cf7cd285b",
+        "proof55/formal/authority/EXCERPTS.sha256": "ae6c4a585cdb496d0198bea7ba485c3e1f103235e12136168483e8a595dd79ed",
+        "proof55/formal/authority/FullTable_02_Wang.lean": "51d71de3d87459cbd0450321943c535d3dc2d5f1d8d1d1770a7a258786967a93",
+        "proof55/formal/authority/FullTable_03_Theorems.lean": "916d916be8b90695bd1cddaacf63a7fb10bbdbad374f6970fe1b833fef99ef82",
+        "proof55/formal/bounds/cited167.tsv": "45e822f5fa346614ec9b4762a80276c4f431c95a090e719f2b9d381ae6ac0417",
+        "proof55/formal/edition/Mission53/Original.lean": "be8c6f7b25d727c6e68ab6e9ef4b615325f030d6c9da417aacdc0375a6aec5af",
+        "proof55/formal/edition/Mission53/QResult.lean": "901448f34ae1e7ae29c3e44d02a13e53b32227c88ec4a47b4b2e2d83826666ed",
+        "restricted.py": "36f0b9dd76a2e969421145d72cf7f8de3249934226793a8b4e1ac8836429021f",
+        "source-locators.tsv": "200e1e3a217cc193abcfee2c575605b5e168b75dfdc633909318d11e5c845a95"
+      },
+      "label": "Appendix H",
+      "page_start": 46,
+      "regenerated_examples": [],
+      "scope": "167 selected lower statements by citation. The address check takes an external archive. The kernel builds the reduction and bridge, not the original Mathlib proofs."
+    },
+    "prop:caps": {
+      "checks": [
+        "lean",
+        "R",
+        "D",
+        "rect"
+      ],
+      "depends_on": [
+        "num",
+        "lem:rectangle"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/reindex.cpp": "bdae3ecd5c356aafc4a683a59e5b7b0316a78624a9b693e572b7cb4e473e43be",
+        "proof55/formal/edition/Mission53/Derived.lean": "f4bf9ac581a6d8859b36d4a88e434f1c6b13768e5c47f3c8b07a1565b3dd7171",
+        "proof55/formal/edition/Mission53/Original.lean": "be8c6f7b25d727c6e68ab6e9ef4b615325f030d6c9da417aacdc0375a6aec5af",
+        "proof55/src/atlas.cpp": "95fa26cc50a7b42ad3d8c5d99c41667280188ab1cccdbc1ec4ef3a67f270917f",
+        "proof55/src/early.cpp": "d4e55fd418b4e2c6380b56bd9169ff81857f8ab007b3042fec58e1a679a97945",
+        "proof55/src/space55.hpp": "4aac2b30a06f3811aaad6727243148339b4491c0dd1b36f12154edbb3ba2d16a"
+      },
+      "label": "Proposition 3.1",
+      "page_start": 6,
+      "regenerated_examples": [
+        "verify-roots/out/orbits.tsv",
+        "verify-roots/out/above.tsv",
+        "verify-roots/out/planes.tsv"
+      ],
+      "scope": "Original active caps plus four mathematical improvements. Orbit and incidence checks cover 496 types and 197872 queries."
+    },
+    "row321": {
+      "checks": [
+        "numbers",
+        "lean",
+        "printed"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "proof55/formal/edition/Mission53/QBind.lean": "cd10cc3434ac5688c2f3d7791869c7154b371d5c9c77411e3dbef9eb97bda140",
+        "proof55/formal/edition/Mission53/QOperators.lean": "3b5f5d7f5ee39de6f0b5f4bbfd09ab17ef7c791d7f98cd04d03f6005953d8e7b",
+        "proof55/formal/edition/Mission53/QTransfer.lean": "793f37af8aa0da28deb92947f27922c4b84a174a59548e4dfd73ab24dda74dae"
+      },
+      "label": "Section H.3",
+      "page_start": 47,
+      "regenerated_examples": [],
+      "scope": "Use only preceding rows for 321. Neither the 53 addition theorem nor its four list inputs enter."
+    },
+    "seed": {
+      "checks": [
+        "R",
+        "D"
+      ],
+      "depends_on": [
+        "charts"
+      ],
+      "evidence_sha256": {
+        "proof55/alternate/branches.cpp": "219af6f47d01ef2ca9fbdd0c18dfabdcca1e44f7e8935e4a2c7b5dad856c6d90",
+        "proof55/alternate/tree_end.cpp": "255643d05c415d490f2b6385be72e85e4ea3a82357452b565f10c26866cdc8ba",
+        "proof55/src/bases.cpp": "a7ce79ddc553e05ab19714b91d266e8841488a8f3832b213be48c80c809f47e7",
+        "proof55/src/omit_test.py": "a8993469f360210c34643f6ad42ed6e51a2944a4979fd1a6dd70e4b60fdadbb4"
+      },
+      "label": "Section C.4",
+      "page_start": 31,
+      "regenerated_examples": [
+        "verify-roots/out/seed16.tsv"
+      ],
+      "scope": "44056 preliminary bases, 29876 giving 87222 seeds including 15 rank one."
+    },
+    "solve": {
+      "checks": [
+        "F",
+        "O"
+      ],
+      "depends_on": [
+        "calc:domains"
+      ],
+      "evidence_sha256": {
+        "proof55/certificates/opposite-totals.tsv": "53d5cb244d7965108ba16b5ef2ddfca9da72da9b1342acf5b4ebe77eae1bd0c1",
+        "proof55/certificates/opposite.sha256": "697b30a28b7dadbd72c15d8149ff5c458256ae4d72359db69096c9958c7be939",
+        "proof55/src/group17.cpp": "43e799cd80579cf7feee151b2950b78f0af4d0a5b05225c2f5489b2524982b15",
+        "proof55/src/group19.cpp": "28a407829789be57c3c0134e235d056c3457c5e89c4edeb7477d799a0256b324",
+        "proof55/src/opposite.cpp": "3cc3a93dee05dcbf87eb35a87fc0e9c8235de7cfb43381dd528f4cf4db8c57e4",
+        "proof55/src/solve.hpp": "f25e7c039c902af7f8e14d7d8a9c379d86ea676c544720fdb2b3a98c11e906c1"
+      },
+      "label": "Section 4.3",
+      "page_start": 13,
+      "regenerated_examples": [],
+      "scope": "Per-question agreement of grouped matrices and selector sets under one inner action. Sum of set sizes 221988."
+    },
+    "thm:min": {
+      "checks": [
+        "upper",
+        "numbers",
+        "Q",
+        "F",
+        "D",
+        "O",
+        "B",
+        "lean",
+        "integrity"
+      ],
+      "depends_on": [
+        "upper",
+        "num",
+        "lem:reverse",
+        "eq:S",
+        "lem:barriers",
+        "eq:M"
+      ],
+      "evidence_sha256": {
+        "proof55/formal/Cited55.lean": "1c8fddfe0d3e3bbd18a3e0529989a9aca1516db650aa42903be0526cf7cd285b",
+        "proof55/formal/Optimal.lean": "ac1be4a96a7f2fae1dc9f17c7220c85b0708fc7a77d60762f9054484c961cdec",
+        "proof55/formal/edition/Mission53/Duplicate.lean": "6cd9569b41cae4d5d038841ada8dc4594ae52fb4a9b2be3e6f3de891e106c812",
+        "proof55/formal/edition/ProgramProof/Selectors.lean": "e6b584fb510c2f9facad1352292d3fceca030c51ea45381cdaea1018869f0dbc"
+      },
+      "label": "Theorem 2.1",
+      "page_start": 3,
+      "regenerated_examples": [],
+      "scope": "55 is the signed staged minimum. The model transfer, including duplication, uses the numerical statements and both external inclusions."
+    },
+    "upper": {
+      "checks": [
+        "upper",
+        "upper-source",
+        "Q",
+        "lean"
+      ],
+      "depends_on": [],
+      "evidence_sha256": {
+        "cn122/certificate.json": "91c36b1165a71d4ba78cd8eb9c51ef9666d05e9162fdef5cba28d1d697a17dff",
+        "proof55/certificates/integer.json": "acde39d5d26cd0ac908340784c104240c1cc321c089c669088161e8e8939f8a1",
+        "proof55/formal/edition/Mission53/Upper.lean": "95126ef39558e4ca270ff4b1742f6e2953912781eb2473ea949152ab95ac56b7",
+        "proof55/formal/edition/ProgramProof/Selectors.lean": "e6b584fb510c2f9facad1352292d3fceca030c51ea45381cdaea1018869f0dbc",
+        "upper.py": "458204d9803154709510ed0ed5f2f3a71d77e975f13480cb8f9ae2d2ecffcefe"
+      },
+      "label": "Section G.1",
+      "page_start": 43,
+      "regenerated_examples": [],
+      "scope": "Explicit integer circuit, unconditional. The CN122 comparison identifies summands only."
+    }
+  },
+  "environment": {
+    "CXX": "Absolute C++20 compiler path",
+    "LEAN_BIN": "Lean 4.36.0 bin directory",
+    "PY": "Absolute standard CPython 3.15.1 path",
+    "PYTHON_JIT": "0",
+    "RR_ARCHIVE": "Optional original source ZIP, used only by address"
+  },
+  "proof_inventory_sha256": "c81d395072829542f0b0064e5d458f3b119fb4278a76bf972487867d0f576187",
+  "schema_version": 2,
+  "title": "The minimum is 55 additions",
+  "work_directory": "Start in evidence/. Use fresh sibling work paths for the commands below. See REPRODUCE.md."
+}

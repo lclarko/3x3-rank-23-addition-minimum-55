@@ -4,7 +4,7 @@
 
 [Lane Clark](https://orcid.org/0009-0007-3752-2848) · [research@clustroid.ca](mailto:research@clustroid.ca)
 
-Preprint · v1 · 29 December 2026 · [DOI 10.5281/zenodo.25727730](https://doi.org/10.5281/zenodo.25727730)
+Preprint · v1 · 28 December 2026 · [DOI 10.5281/zenodo.25727730](https://doi.org/10.5281/zenodo.25727730)
 
 [Read the paper](reading/manuscript.pdf) · [LaTeX source](reading/manuscript.tex) · [Verification guide](evidence/README.md) · [Reproduce the calculations](evidence/REPRODUCE.md) · [BibTeX](reading/CITATION.bib)
 

@@ -6,7 +6,7 @@
 
 ## Verification software
 
-Lane Clark’s own contributions to the verification software distributed here are available under the [MIT License](evidence/LICENSE). This covers the author’s Python, C++, Lean and shell code and accompanying software documentation. The licence applies to his code included in this distribution, including contributions reproduced from his earlier work. The [earlier notice](evidence/proof55/formal/notices/RIGHTS.md) is kept verbatim to document the earlier distribution. This release does not alter that record.
+Lane Clark’s own contributions to the verification software distributed here are available under the [MIT License](evidence/LICENSE). This covers the author’s Python, C++, Lean and shell code, GitHub Actions workflows and accompanying software documentation. The licence applies to his code included in this distribution, including contributions reproduced from his earlier work. The [earlier notice](evidence/proof55/formal/notices/RIGHTS.md) is kept verbatim to document the earlier distribution. This release does not alter that record.
 
 ## Third-party material
 
